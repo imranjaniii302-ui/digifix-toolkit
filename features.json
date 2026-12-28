@@ -1,0 +1,16 @@
+{
+  "name": "digifix Toolkit",
+  "version": "1.0",
+  "buttons": [
+    {"id": "device-info", "label": "Device Info"},
+    {"id": "battery-check", "label": "Battery Check"},
+    {"id": "storage-check", "label": "Storage Check"},
+    {"id": "network-test", "label": "Network Test"},
+    {"id": "speed-test", "label": "Speed Test"},
+    {"id": "app-manager", "label": "App Manager"},
+    {"id": "file-manager", "label": "File Manager"},
+    {"id": "qr-scanner", "label": "QR Scanner"},
+    {"id": "cleaner", "label": "Cleaner"},
+    {"id": "settings", "label": "Settings"}
+  ]
+}
