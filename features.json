@@ -1,16 +1,1 @@
-{
-  "name": "digifix Toolkit",
-  "version": "1.0",
-  "buttons": [
-    {"id": "device-info", "label": "Device Info"},
-    {"id": "battery-check", "label": "Battery Check"},
-    {"id": "storage-check", "label": "Storage Check"},
-    {"id": "network-test", "label": "Network Test"},
-    {"id": "speed-test", "label": "Speed Test"},
-    {"id": "app-manager", "label": "App Manager"},
-    {"id": "file-manager", "label": "File Manager"},
-    {"id": "qr-scanner", "label": "QR Scanner"},
-    {"id": "cleaner", "label": "Cleaner"},
-    {"id": "settings", "label": "Settings"}
-  ]
-}
+[{"bg":1,"desc":"Photo and video editing, templates, filters","name":"DIGIFIX APP","url":"https://digifixstudio.pythonanywhere.com/app/13"},{"bg":2,"desc":"All digifix apps in one place","name":"DIGIFIX APP STORE","url":"https://digifixstudio.pythonanywhere.com/"},{"bg":3,"desc":"New digifix apps store","name":"ZIDDI APP STORE","url":"https://ziddiappstore.pythonanywhere.com/"},{"bg":4,"desc":"WhatsApp unban mail maker","name":"DIGIFIX UNBAN MAIL","url":"https://ziddiappstore.pythonanywhere.com/app/digifix-unban-mail"},{"bg":5,"desc":"Make shop flyers in 1 click","name":"DIGIFIX FLYER MAKER","url":"https://ziddiappstore.pythonanywhere.com/app/digifix-flyer-maker"},{"bg":6,"desc":"Make your own logo easily","name":"DIGIFIX LOGO MAKER","url":"https://digifixstudio.pythonanywhere.com/app/17"},{"bg":7,"desc":"Your own AI assistant","name":"DIGIFIX AI","url":"https://amina-ai-b52d4.web.app"},{"bg":8,"desc":"Make your own WhatsApp bot","name":"WHATSAPP BOT","url":"https://ziddi-x-zalmi.web.app"},{"bg":9,"desc":"digifix Telegram bot","name":"TELEGRAM BOT","url":"https://t.me/Ziddi_Bugbot"},{"bg":10,"desc":"digifix studio on YouTube","name":"YOUTUBE CHANNEL","url":"https://www.youtube.com/@digifixstudio"}]
