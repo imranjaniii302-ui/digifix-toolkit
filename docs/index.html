@@ -60,7 +60,8 @@ var SPOTS=[
  ["Home",1.5,85.6,24,7,"home"],
  ["Favorites",26,85.6,24,7,"store"],
  ["Downloads",50.5,85.6,24,7,"store"],
- ["About",75,85.6,23.5,7,"about"]
+ ["About",75,85.6,23.5,7,"about"],
+ ["Owner",32,2,66,20,"owner"]
 ];
 var COLORS=["#ff232d","#2266ff","#ff2d95","#00dcff"];
 var stage=document.getElementById("stage");
@@ -76,11 +77,33 @@ SPOTS.forEach(function(s,i){
       'stroke="'+COLORS[k]+'" color="'+COLORS[k]+'" '+
       'style="animation-delay:'+(-0.65*k - i*0.13)+'s"></path>';
   }
-  b.innerHTML=svg+"</svg>";
+  if(s[5]==="owner"){ b.innerHTML=""; b.removeAttribute("aria-label"); }
+  else b.innerHTML=svg+"</svg>";
   b.onclick=function(){openTool(s[5],s[0]);};
   stage.appendChild(b);
 });
 
+// Admin sirf owner Gmail se khulta hai. Aam user ko admin panel
+// nazar nahi aata. Login sirf is page tak hai, refresh par off.
+var OWNER_EMAIL="imranjaniii302@gmail.com";
+var adminOn=false, ownerTaps=0;
+var remoteFeatures=[];
+try{ remoteFeatures=JSON.parse(localStorage.getItem("digifix_features")||"[]"); }catch(e){}
+fetch("https://raw.githubusercontent.com/imranjaniii302-ui/digifix-toolkit/main/features.json")
+  .then(function(r){return r.json();})
+  .then(function(arr){
+    if(Array.isArray(arr)){
+      var names=remoteFeatures.map(function(f){return (f.name||"").toUpperCase();});
+      arr.forEach(function(f){
+        if(f.name&&f.url&&names.indexOf(f.name.toUpperCase())<0)
+          remoteFeatures.push({name:f.name,desc:f.desc||"",url:f.url});
+      });
+    }
+  }).catch(function(){});
+function saveLocalFeatures(){
+  try{ localStorage.setItem("digifix_features",JSON.stringify(
+    remoteFeatures.filter(function(f){return f.local;}))); }catch(e){}
+}
 var panel=document.getElementById("panel"),
     pTitle=document.getElementById("panelTitle"),
     pSub=document.getElementById("panelSub"),
@@ -102,8 +125,24 @@ function saveCanvas(id,name){
   a.click();
 }
 
+function openFeature(i){
+  var f=remoteFeatures[i]; if(!f)return;
+  show(f.name.toUpperCase(),f.desc||"Toolkit ke andar khula hai",
+    '<iframe src="'+esc(f.url)+'" style="width:100%;height:70vh;border:2px solid #ff232d;border-radius:14px;background:#000"></iframe>');
+}
 function openTool(kind,label){
   if(kind==="home"){closePanel();return;}
+  if(kind==="owner"){
+    ownerTaps++;
+    if(adminOn){showAdminPanel();return;}
+    if(ownerTaps<5)return;
+    ownerTaps=0;
+    show("OWNER ONLY","Admin sirf owner Gmail se khulta hai. Doosri Gmail se admin panel nazar nahi aayega.",
+      '<label>Owner Gmail</label><input id="adEmail" type="email" placeholder="Owner Gmail">'+
+      '<button class="btn" onclick="adminLogin()">Open Admin</button>'+
+      '<div class="out" id="adOut">Admin panel sirf owner ko nazar aata hai.</div>');
+    return;
+  }
   if(kind==="about"){
     show("ABOUT","Digifix Ziddi Boy Toolkit",
       "<p>Be Ziddi • Use Digifix. Sab tools isi toolkit ke andar chalte hain: "+
@@ -116,10 +155,13 @@ function openTool(kind,label){
       ["LOGO MAKER","logo"],["UNBAN WHATSAPP","unban"],["DIGIFIX AI","ai"],
       ["WHATSAPP BOT","whatsapp"],["TELEGRAM BOT","telegram"],
       ["SECURITY TOOLS","security"]];
+    var extra=remoteFeatures.map(function(f,i){
+      return '<button class="btn" onclick="openFeature('+i+')">'+esc(f.name.toUpperCase())+"</button>";
+    }).join("");
     show(label||"APP STORE","Har app yahin toolkit ke andar chalegi, download nahi karna",
       '<div class="grid">'+items.map(function(it){
         return '<button class="btn" onclick="openTool(\''+it[1]+'\',\''+it[0]+'\')">'+it[0]+"</button>";
-      }).join("")+"</div>");
+      }).join("")+extra+"</div>");
     return;
   }
   if(kind==="editor"){
@@ -207,6 +249,47 @@ function openTool(kind,label){
       '<button class="btn" onclick="openTool(\'store\',\'APP STORE\')">Open Store Inside</button>');
     return;
   }
+}
+
+function adminLogin(){
+  var e=document.getElementById("adEmail").value.trim().toLowerCase();
+  if(e===OWNER_EMAIL){ adminOn=true; showAdminPanel(); }
+  else{ adminOn=false;
+    document.getElementById("adOut").textContent="This Gmail has no admin access."; }
+}
+function showAdminPanel(){
+  if(!adminOn)return;
+  var list=remoteFeatures.map(function(f,i){
+    return '<button class="btn dark" onclick="adminDelete('+i+')">DELETE: '+esc(f.name.toUpperCase())+"</button>";
+  }).join("");
+  show("ADMIN PANEL","Sirf owner ke liye — aam user ko ye nazar nahi aata",
+    '<div class="out">&gt;_ OWNER: '+OWNER_EMAIL+'</div>'+
+    '<label>Feature naam</label><input id="adName" placeholder="DIGIFIX NOTES">'+
+    '<label>Short line</label><input id="adDesc" placeholder="Write notes easily">'+
+    '<label>Link (https://...)</label><input id="adUrl" placeholder="https://...">'+
+    '<button class="btn" onclick="adminAdd()">Add Feature Button</button>'+
+    '<p>Website par add kiya button isi browser mein lagega. Sab users ke liye '+
+    'zip wala tareeqa hai: GitHub repo ke incoming folder mein zip dalo, '+
+    'zip ke naam ka button app aur website dono mein khud lag jayega. '+
+    'Zip dalna sirf owner ke GitHub account se hota hai, koi aur nahi dal sakta.</p>'+
+    '<a class="btn" href="https://github.com/imranjaniii302-ui/digifix-toolkit/upload/main/incoming" target="_blank" rel="noopener">Zip Button Add (GitHub Incoming)</a>'+
+    '<p>Button hatana ho to feature.json wali zip dalo jismein delete mein button ka naam ho.</p>'+
+    list+
+    '<button class="btn dark" onclick="adminOn=false;closePanel()">Admin Off</button>');
+}
+function adminAdd(){
+  if(!adminOn)return;
+  var n=document.getElementById("adName").value.trim(),
+      d=document.getElementById("adDesc").value.trim(),
+      u=document.getElementById("adUrl").value.trim();
+  if(!n||u.indexOf("https://")!==0){alert("Name aur https link chahiye.");return;}
+  remoteFeatures.unshift({name:n.toUpperCase(),desc:d,url:u,local:true});
+  saveLocalFeatures(); showAdminPanel();
+  alert("Feature button lag gaya. APP STORE mein nazar aayega.");
+}
+function adminDelete(i){
+  if(!adminOn)return;
+  remoteFeatures.splice(i,1); saveLocalFeatures(); showAdminPanel();
 }
 
 function edFilter(name){
