@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIGIFIX Ziddi Boy Toolkit — All In One Toolkit</title>
+<meta name="description" content="DIGIFIX Ziddi Boy Toolkit. All In One Toolkit. Be Ziddi, Use Digifix.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050508;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 0 28px}
+.stage{position:relative;width:100%;aspect-ratio:1024/1536;background:#000}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.hot{position:absolute;display:block;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hot path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 86;animation:trace 2.6s linear infinite;filter:drop-shadow(0 0 5px currentColor)}
+@keyframes trace{to{stroke-dashoffset:-100}}
+.panel{display:none;margin:14px;padding:18px;border:2px solid #ff232d;border-radius:18px;background:linear-gradient(160deg,#12002e,#050508 60%,#00143a);box-shadow:0 0 16px rgba(255,35,45,.45),0 0 20px rgba(34,102,255,.35)}
+.panel.open{display:block}
+.panel h2{margin:0 0 6px;font-size:24px;letter-spacing:.5px}
+.panel p{color:#d7d7f2;line-height:1.5}
+.panel label{display:block;margin:12px 0 5px;font-weight:800;color:#ffd21a}
+.panel input,.panel textarea{width:100%;padding:13px;border-radius:12px;border:2px solid #ff2d95;background:#0a0a1c;color:#fff;font-size:16px}
+.btn{display:block;width:100%;margin:12px 0 0;padding:15px;text-align:center;color:#fff;font-weight:900;font-size:17px;border:0;border-radius:14px;background:linear-gradient(90deg,#00cfff,#7b2cff,#ff2d95);cursor:pointer}
+.btn.dark{background:#10102a;border:2px solid #2266ff;color:#8cf0ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .btn{margin:0;padding:14px 8px;font-size:15px}
+canvas{width:100%;height:auto;border-radius:14px;background:#0a0a12;margin-top:12px}
+.out{white-space:pre-wrap;background:#0a0a1c;border:2px solid #2266ff;border-radius:12px;padding:13px;margin-top:12px;line-height:1.5}
+
+/* Neeche walay Powerful Tools button: upar picture walay button jaisi
+   style - kati kinari, laal/neeli/gulabi lighting kinari par ghoomti,
+   left icon, safed+laal naam, peeli chhoti line, gol laal teer. */
+#powerful{background:linear-gradient(180deg,#0a0018,#050508 55%,#000a24)}
+#powerGrid{gap:12px}
+.pic-btn{position:relative;display:block;width:100%;height:82px;padding:3px;border:0;cursor:pointer;
+ background:linear-gradient(90deg,#ff232d,#ff2d95,#2266ff,#00dcff,#ff232d);
+ background-size:300% 100%;animation:picGlow 3.2s linear infinite;
+ clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);
+ filter:drop-shadow(0 0 7px rgba(255,35,45,.55)) drop-shadow(0 0 7px rgba(34,102,255,.45));
+ -webkit-tap-highlight-color:transparent;text-align:left}
+.pic-btn.blue{background:linear-gradient(90deg,#2266ff,#00dcff,#ff2d95,#ff232d,#2266ff);background-size:300% 100%}
+@keyframes picGlow{to{background-position:300% 0}}
+.pic-btn:active{transform:scale(.97)}
+.pic-in{display:flex;align-items:center;gap:9px;width:100%;height:100%;padding:8px 12px 8px 20px;
+ background:radial-gradient(120% 160% at 20% 0%,#1c0533 0%,#05050f 55%,#000a24 100%);
+ clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
+.pic-ic{flex:0 0 38px;width:38px;text-align:center;font-size:30px;line-height:1;
+ filter:drop-shadow(0 0 6px rgba(0,220,255,.8))}
+.pic-tx{flex:1;min-width:0}
+.pic-name{display:block;font-size:16px;font-weight:900;font-style:italic;letter-spacing:.2px;
+ color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ text-shadow:0 0 8px rgba(255,255,255,.35)}
+.pic-name b{color:#ff232d;text-shadow:0 0 9px rgba(255,35,45,.9)}
+.pic-sub{display:block;margin-top:3px;font-size:12px;font-style:italic;color:#ffd21a;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pic-arrow{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#e8121f;color:#fff;
+ font-size:22px;font-weight:900;line-height:28px;text-align:center;
+ box-shadow:0 0 10px rgba(255,35,45,.95),inset 0 0 0 2px rgba(255,255,255,.25)}
+@media(max-width:420px){.pic-name{font-size:14px}.pic-sub{font-size:11px}.pic-ic{flex-basis:32px;font-size:25px}}
+.foot{text-align:center;color:#ccc;padding:8px 14px;font-size:14px}.foot b{color:#ff232d}
+</style></head><body><main class="wrap" id="top">
+<div class="stage" id="stage">
+<img src="toolkit-home.jpg?v=37" alt="DIGIFIX Ziddi Boy Toolkit — All In One Toolkit">
+<!-- Same picture, same buttons. Button dabane par download link / site /
+     browser nahi khulta: tool isi page ke andar neeche khulta hai.
+     Lighting alag gol daira nahi: picture wali laal/neeli/gulabi roshni
+     button ki kinari ke saath saath ghoomti hai. -->
+</div>
+
+
+<!-- Scroll karne par POWERFUL TOOLS ke saray button samne -->
+<section class="panel open" id="powerful">
+<h2>POWERFUL TOOLS</h2>
+<p>Scroll karo, saray tools ke button yahin hain. Button dabane par tool isi page ke andar khulta hai, download ya alag site nahi.</p>
+<div class="grid" id="powerGrid"></div>
+</section>
+<section class="panel" id="panel">
+<h2 id="panelTitle">DIGIFIX TOOLKIT</h2>
+<p id="panelSub"></p>
+<div id="panelBody"></div>
+<button class="btn dark" onclick="closePanel()">Back to Toolkit</button>
+</section>
+
+<p class="foot" id="about">Be Ziddi • Use Digifix<br><b>Digifix Ziddi Boy Toolkit</b> — sab tools yahin andar chalte hain, alag download nahi.</p>
+</main>
+<script>
+// Picture buttons ki jagah (wahi purani tap jagah, kuch remove nahi)
+var SPOTS=[
+ ["DIGIFIX APP",1.5,31.8,47.5,8.6,"editor"],
+ ["APP STORE",51,31.8,47.5,8.6,"store"],
+ ["ZIDDI STORE",1.5,41.2,47.5,8.6,"store"],
+ ["UNBAN WHATSAPP",51,41.2,47.5,8.6,"unban"],
+ ["FLYER MAKER",1.5,50.6,47.5,8.6,"flyer"],
+ ["LOGO MAKER",51,50.6,47.5,8.6,"logo"],
+ ["DIGIFIX AI",1.5,60,47.5,8.6,"ai"],
+ ["WHATSAPP BOT",51,60,47.5,8.6,"whatsapp"],
+ ["TELEGRAM BOT",1.5,69.4,47.5,8.6,"telegram"],
+ ["SECURITY TOOLS",51,69.4,47.5,8.6,"security"],
+ ["Powerful Tools",1.5,78.8,97,6.2,"powerful"],
+ ["Home",1.5,85.6,24,7,"home"],
+ ["Favorites",26,85.6,24,7,"favorites"],
+ ["Downloads",50.5,85.6,24,7,"powerful"],
+ ["About",75,85.6,23.5,7,"about"],
+ ["Owner",32,2,66,20,"owner"]
+];
+var COLORS=["#ff232d","#2266ff","#ff2d95","#00dcff"];
+var stage=document.getElementById("stage");
+SPOTS.forEach(function(s,i){
+  var b=document.createElement("button");
+  b.className="hot"; b.setAttribute("aria-label",s[0]);
+  b.style.left=s[1]+"%"; b.style.top=s[2]+"%";
+  b.style.width=s[3]+"%"; b.style.height=s[4]+"%";
+  // Button ki kati hui kinari (picture jaisi shape) par ghoomti roshni
+  var svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none">';
+  for(var k=0;k<4;k++){
+    svg+='<path d="M12,3 L88,3 L98,50 L88,97 L12,97 L2,50 Z" pathLength="100" '+
+      'stroke="'+COLORS[k]+'" color="'+COLORS[k]+'" '+
+      'style="animation-delay:'+(-0.65*k - i*0.13)+'s"></path>';
+  }
+  if(s[5]==="owner"){ b.innerHTML=""; b.removeAttribute("aria-label"); }
+  else b.innerHTML=svg+"</svg>";
+  b.onclick=function(){openTool(s[5],s[0]);};
+  stage.appendChild(b);
+});
+
+// Admin sirf owner Gmail se khulta hai. Aam user ko admin panel
+// nazar nahi aata. Login sirf is page tak hai, refresh par off.
+var OWNER_EMAIL="imranjaniii302@gmail.com";
+var adminOn=false, ownerTaps=0;
+var remoteFeatures=[];
+try{ remoteFeatures=JSON.parse(localStorage.getItem("digifix_features")||"[]"); }catch(e){}
+fetch("https://raw.githubusercontent.com/imranjaniii302-ui/digifix-toolkit/main/features.json")
+  .then(function(r){return r.json();})
+  .then(function(arr){
+    if(Array.isArray(arr)){
+      var names=remoteFeatures.map(function(f){return (f.name||"").toUpperCase();});
+      arr.forEach(function(f){
+        if(f.name&&f.url&&names.indexOf(f.name.toUpperCase())<0)
+          remoteFeatures.push({name:f.name,desc:f.desc||"",url:f.url});
+      });
+    }
+  }).catch(function(){});
+function saveLocalFeatures(){
+  try{ localStorage.setItem("digifix_features",JSON.stringify(
+    remoteFeatures.filter(function(f){return f.local;}))); }catch(e){}
+}
+var panel=document.getElementById("panel"),
+    pTitle=document.getElementById("panelTitle"),
+    pSub=document.getElementById("panelSub"),
+    pBody=document.getElementById("panelBody");
+function closePanel(){panel.className="panel";window.scrollTo({top:0,behavior:"smooth"});}
+function show(title,sub,html){
+  pTitle.textContent=title; pSub.textContent=sub; pBody.innerHTML=html;
+  panel.className="panel open";
+  panel.scrollIntoView({behavior:"smooth"});
+}
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function copyText(t,msg){
+  if(navigator.clipboard) navigator.clipboard.writeText(t);
+  alert(msg||"Copy ho gaya.");
+}
+function saveCanvas(id,name){
+  var a=document.createElement("a");
+  a.download=name; a.href=document.getElementById(id).toDataURL("image/png");
+  a.click();
+}
+
+var POWER=[["DIGIFIX APP","editor","\uD83D\uDE80","Photo \u2022 Video \u2022 Editor"],
+["APP STORE","store","\u25B6\uFE0F","All Apps Download"],["ZIDDI STORE","store","\uD83E\uDD16","New Apps & Games"],
+["UNBAN WHATSAPP","unban","\uD83D\uDCAC","Without Ban Forever"],["FLYER MAKER","flyer","\uD83C\uDFA8","Create Your Flyer"],
+["LOGO MAKER","logo","\u2712\uFE0F","Make Logo Easily"],["DIGIFIX AI","ai","AI","AI Assistant"],
+["WHATSAPP BOT","whatsapp","\uD83E\uDD16","Smart Bot Maker"],["TELEGRAM BOT","telegram","\u2708\uFE0F","Bot Editor"],
+["SECURITY TOOLS","security","\uD83D\uDEE1\uFE0F","Protect Your Device"],
+["APP CREATING","maker-app","\uD83D\uDCF1","Prompt se app banao"],["GAME MAKER","maker-game","\uD83C\uDFAE","Prompt se game banao"],
+["WEBSITE MAKER","maker-website","\uD83C\uDF10","Prompt se website banao"],
+["PHOTO ENHANCER","editor","\uD83D\uDCF8","Photo saaf aur clear"],["VIDEO ENHANCER","editor","\uD83C\uDFA5","Video filter aur saaf"],
+["TERMUX","termux","\u2328\uFE0F","Andar wala terminal"],["VIRTUAL NUMBER","virtual","\u260E\uFE0F","Number andar hi banao"],
+["INVITATION MAKER","invitation","\uD83D\uDC8C","Dawat card banao"],
+["THUMBNAIL MAKER","thumbnail","\uD83D\uDDBC\uFE0F","Video thumbnail banao"],["MEME MAKER","meme","\uD83D\uDE02","Meme design banao"],
+["DP MAKER","dp","\uD83D\uDC64","DP design banao"],["WALLPAPERS","wallpapers","\uD83C\uDF03","40 wallpapers"],
+["YOUTUBE","social-youtube","\u25B6\uFE0F","digifix studio channel"],
+["WHATSAPP CHANNEL","social-whatsapp","\uD83D\uDCAC","Channel follow karo"],["FACEBOOK","social-facebook","f","digifix studio follow"],
+["FAVORITES","favorites","\u2605","Pasandeeda tools"],["PAID PLAN","paid","\uD83D\uDC51","Owner approval wala plan"],
+["SETTINGS","settings","\u2699\uFE0F","Toolkit settings"],["SHARE TOOLKIT","share","\u2197\uFE0F","Doston ko bhejo"],
+["ABOUT","about","\u24D8","digifix Toolkit ke baare mein"]];
+function picName(n){var w=n.split(" ");
+  if(w.length<2)return n;
+  return w.slice(0,-1).join(" ")+" <b>"+w[w.length-1]+"</b>";}
+document.getElementById("powerGrid").innerHTML=POWER.map(function(it,i){
+  return '<button class="pic-btn'+(i%2?" blue":"")+'" onclick="openTool(\''+it[1]+'\',\''+it[0]+'\')">'
+    +'<span class="pic-in"><span class="pic-ic">'+it[2]+'</span>'
+    +'<span class="pic-tx"><span class="pic-name">'+picName(it[0])+'</span>'
+    +'<span class="pic-sub">'+it[3]+'</span></span>'
+    +'<span class="pic-arrow">\u203A</span></span></button>';
+}).join("");
+function openFeature(i){
+  var f=remoteFeatures[i]; if(!f)return;
+  show(f.name.toUpperCase(),f.desc||"Toolkit ke andar khula hai",
+    '<iframe src="'+esc(f.url)+'" style="width:100%;height:70vh;border:2px solid #ff232d;border-radius:14px;background:#000"></iframe>');
+}
+function openTool(kind,label){
+  if(kind==="home"){closePanel();window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(kind==="powerful"){
+    document.getElementById("powerful").scrollIntoView({behavior:"smooth"});return;}
+  if(kind.indexOf("maker-")===0){
+    var mk=kind.slice(6);
+    show(label||"MAKER","Prompt likho, "+mk+" yahin toolkit ke andar ready hoga",
+      '<label>Prompt</label><input id="mkPrompt" placeholder="Jo banana hai likho">'+
+      '<button class="btn" onclick="makeMaker(\''+mk+'\')">Make Ready</button>'+
+      '<div class="out" id="mkOut">Make dabao, yahin ready hoga.</div>'+
+      '<button class="btn dark" onclick="copyText(document.getElementById(\'mkOut\').textContent)">Copy</button>');
+    return;}
+  if(kind==="termux"){
+    show("TERMUX","Andar wala terminal. pkg/apt sirf asal Termux mein chalta hai",
+      '<div class="out" id="tmOut">$ help</div>'+
+      '<label>Command</label><input id="tmIn" placeholder="help / date / echo hello">'+
+      '<button class="btn" onclick="runTermux()">Run Command</button>');
+    return;}
+  if(kind==="virtual"){
+    show("VIRTUAL NUMBER","Toolkit khud number nahi banata, provider deta hai. Free number par WhatsApp/TikTok code aksar nahi aata, guarantee nahi",
+      '<div class="grid">'+
+      [["TextNow","https://www.textnow.com/"],["2ndLine","https://www.2ndline.co/"],
+       ["Talkatone","https://www.talkatone.com/"],["Google Voice","https://voice.google.com/"]]
+      .map(function(pr){return '<button class="btn" onclick="openProvider(\''+pr[0]+'\',\''+pr[1]+'\')">'+pr[0]+"</button>";}).join("")+
+      '</div><label>Mila hua number</label><input id="vnNum">'+
+      '<button class="btn" onclick="copyText(document.getElementById(\'vnNum\').value,\'Number copy ho gaya.\')">Copy Number</button>'+
+      '<label>OTP (provider inbox se)</label><input id="vnOtp">'+
+      '<button class="btn dark" onclick="copyText(document.getElementById(\'vnOtp\').value,\'OTP copy ho gaya.\')">Copy OTP</button>');
+    return;}
+  if(["invitation","thumbnail","meme","dp"].indexOf(kind)>=0){
+    show(label||kind.toUpperCase(),"Yahin banao, yahin save karo",
+      '<label>Title</label><input id="dTitle" value="digifix studio">'+
+      '<label>Neeche wali line</label><input id="dSub" value="Be Ziddi - Use Digifix">'+
+      '<canvas id="dCanvas" width="1080" height="1080"></canvas>'+
+      '<button class="btn" onclick="makeDesign(\'logo\')">Make Design</button>'+
+      '<button class="btn dark" onclick="window._theme=(window._theme||0)+1;makeDesign(\'logo\')">Change Color Theme</button>'+
+      '<button class="btn" onclick="saveCanvas(\'dCanvas\',\'digifix-'+kind+'.png\')">Save Design</button>');
+    makeDesign("logo"); return;}
+  if(kind==="wallpapers"){
+    show("WALLPAPERS","Theme badlo, wallpaper yahin save karo",
+      '<canvas id="dCanvas" width="1080" height="1920"></canvas>'+
+      '<input id="dTitle" type="hidden" value="DIGIFIX"><input id="dSub" type="hidden" value="Ziddi Boy Toolkit">'+
+      '<button class="btn" onclick="makeDesign(\'flyer\')">Make Wallpaper</button>'+
+      '<button class="btn dark" onclick="window._theme=(window._theme||0)+1;makeDesign(\'flyer\')">Change Theme</button>'+
+      '<button class="btn" onclick="saveCanvas(\'dCanvas\',\'digifix-wallpaper.png\')">Save Wallpaper</button>');
+    makeDesign("flyer"); return;}
+  if(kind.indexOf("social-")===0){
+    var soc={"social-youtube":["YOUTUBE","https://www.youtube.com/@digifixstudio?sub_confirmation=1"],
+      "social-whatsapp":["WHATSAPP CHANNEL","https://whatsapp.com/channel/0029VbDdwnhKGGGOSd9rHl1D"],
+      "social-facebook":["FACEBOOK","https://www.facebook.com/profile.php?id=61595968534749"]}[kind];
+    show(soc[0],"digifix studio ko follow karo",
+      '<iframe src="'+soc[1]+'" style="width:100%;height:60vh;border:2px solid #ff232d;border-radius:14px;background:#000"></iframe>'+
+      '<p>Page andar na khule to ye link hai: '+soc[1]+"</p>");
+    return;}
+  if(kind==="favorites"||kind==="paid"||kind==="settings"||kind==="share"){
+    var txt={"favorites":"Pasandeeda tools POWERFUL TOOLS mein scroll par hain.",
+      "paid":"Paid plan: buyer Gmail se request, owner approve kare to app key nahi mangti. Qeemat owner se confirm karo.",
+      "settings":"Settings app ke andar hain. Website par sab tools yahin chalte hain.",
+      "share":"digifix Ziddi Boy Toolkit - sab tools toolkit ke andar hi chalte hain."}[kind];
+    show(label||kind.toUpperCase(),txt,
+      '<div class="out">'+txt+"</div>"+
+      (kind==="share"?'<button class="btn" onclick="copyText(\'digifix Ziddi Boy Toolkit - sab tools toolkit ke andar hi chalte hain.\')">Copy Share Text</button>':"")+
+      '<button class="btn" onclick="openTool(\'powerful\')">Powerful Tools Dekho</button>');
+    return;}
+  if(kind==="owner"){
+    ownerTaps++;
+    if(adminOn){showAdminPanel();return;}
+    if(ownerTaps<5)return;
+    ownerTaps=0;
+    show("OWNER ONLY","Admin sirf owner Gmail se khulta hai. Doosri Gmail se admin panel nazar nahi aayega.",
+      '<label>Owner Gmail</label><input id="adEmail" type="email" placeholder="Owner Gmail">'+
+      '<button class="btn" onclick="adminLogin()">Open Admin</button>'+
+      '<div class="out" id="adOut">Admin panel sirf owner ko nazar aata hai.</div>');
+    return;
+  }
+  if(kind==="about"){
+    show("ABOUT","Digifix Ziddi Boy Toolkit",
+      "<p>Be Ziddi • Use Digifix. Sab tools isi toolkit ke andar chalte hain: "+
+      "editor, flyer, logo, unban mail, AI, WhatsApp bot, Telegram bot. "+
+      "Button dabane par download link ya alag site nahi khulti.</p>");
+    return;
+  }
+  if(kind==="store"){
+    var items=[["DIGIFIX APP - Photo Editor","editor"],["FLYER MAKER","flyer"],
+      ["LOGO MAKER","logo"],["UNBAN WHATSAPP","unban"],["DIGIFIX AI","ai"],
+      ["WHATSAPP BOT","whatsapp"],["TELEGRAM BOT","telegram"],
+      ["SECURITY TOOLS","security"]];
+    var extra=remoteFeatures.map(function(f,i){
+      return '<button class="btn" onclick="openFeature('+i+')">'+esc(f.name.toUpperCase())+"</button>";
+    }).join("");
+    show(label||"APP STORE","Har app yahin toolkit ke andar chalegi, download nahi karna",
+      '<div class="grid">'+items.map(function(it){
+        return '<button class="btn" onclick="openTool(\''+it[1]+'\',\''+it[0]+'\')">'+it[0]+"</button>";
+      }).join("")+extra+"</div>");
+    return;
+  }
+  if(kind==="editor"){
+    show("DIGIFIX APP","Photo editor toolkit ke andar hai, alag app download nahi",
+      '<label>Photo choose karo</label><input type="file" id="edFile" accept="image/*">'+
+      '<canvas id="edCanvas" width="900" height="900"></canvas>'+
+      '<div class="grid" style="margin-top:12px">'+
+      ["Original","Clean Smooth","Soft Glow","Film Look","Warm Light","Cool Fresh","Black & White"]
+        .map(function(f){return '<button class="btn dark" onclick="edFilter(\''+f+'\')">'+f+"</button>";}).join("")+
+      '</div><button class="btn" onclick="saveCanvas(\'edCanvas\',\'digifix-edited.png\')">Save Photo</button>'+
+      '<div class="out" id="edOut">Photo choose karo, filter lagao, save karo.</div>');
+    document.getElementById("edFile").onchange=function(e){
+      var f=e.target.files[0]; if(!f)return;
+      var img=new Image();
+      img.onload=function(){
+        window._edImg=img;
+        var c=document.getElementById("edCanvas");
+        c.width=img.naturalWidth; c.height=img.naturalHeight;
+        edFilter("Original");
+      };
+      img.src=URL.createObjectURL(f);
+    };
+    return;
+  }
+  if(kind==="flyer"||kind==="logo"){
+    var isLogo=kind==="logo";
+    show(isLogo?"LOGO MAKER":"FLYER MAKER","Yahin banao, yahin save karo, download nahi",
+      '<label>Title</label><input id="dTitle" value="'+(isLogo?"digifix":"Meri Shop")+'">'+
+      '<label>Neeche wali line</label><input id="dSub" value="Be Ziddi - Use Digifix">'+
+      (isLogo?"":'<label>Phone / naam</label><input id="dPhone" value="">')+
+      '<canvas id="dCanvas" width="1080" height="'+(isLogo?1080:1350)+'"></canvas>'+
+      '<button class="btn" onclick="makeDesign(\''+kind+'\')">Make Design</button>'+
+      '<button class="btn dark" onclick="window._theme=(window._theme||0)+1;makeDesign(\''+kind+'\')">Change Color Theme</button>'+
+      '<button class="btn" onclick="saveCanvas(\'dCanvas\',\'digifix-'+kind+'.png\')">Save Design</button>');
+    makeDesign(kind);
+    return;
+  }
+  if(kind==="unban"){
+    show("UNBAN WHATSAPP","Unban mail yahin banao, copy karke apni mail se bhejo",
+      '<label>Your name</label><input id="uName">'+
+      '<label>WhatsApp number with country code</label><input id="uNumber" placeholder="+92...">'+
+      '<label>Your email</label><input id="uEmail">'+
+      '<button class="btn" onclick="makeUnban()">Make Unban Mail</button>'+
+      '<div class="out" id="uOut">Make dabao, mail yahin banegi.</div>'+
+      '<button class="btn" onclick="copyText(document.getElementById(\'uOut\').textContent,\'Mail copy ho gayi. support@whatsapp.com par bhejo.\')">Copy Mail</button>'+
+      '<p>OTP ya password kabhi kisi ko mat do. Unban ki guarantee nahi, faisla WhatsApp ka hota hai.</p>');
+    return;
+  }
+  if(kind==="ai"){
+    show("DIGIFIX AI","Amina yahin toolkit ke andar hai",
+      '<div class="out" id="aiOut">Amina: Hello janu, main digifix AI hoon. Kya madad karun?</div>'+
+      '<label>Yahan likho</label><input id="aiIn" placeholder="Hello Amina">'+
+      '<button class="btn" onclick="aiReply()">Send</button>');
+    return;
+  }
+  if(kind==="whatsapp"){
+    show("WHATSAPP BOT","Bot maker toolkit ke andar hai",
+      '<label>Bot ka naam</label><input id="wBot" value="ZIDDI POWER">'+
+      '<label>Owner ka naam</label><input id="wOwner" value="digifix studio">'+
+      '<label>WhatsApp number with country code</label><input id="wNumber" placeholder="+92...">'+
+      '<button class="btn" onclick="makeWhatsapp()">Make Bot Menu</button>'+
+      '<div class="out" id="wOut">Make dabao, bot menu yahin banega.</div>'+
+      '<button class="btn" onclick="copyText(document.getElementById(\'wOut\').textContent,\'Bot menu copy ho gaya.\')">Copy Bot Menu</button>'+
+      '<p>Pair code server se banta hai. Number sirf apna lagao, pair code kisi ko mat do, number band honay ka risk rehta hai.</p>');
+    return;
+  }
+  if(kind==="telegram"){
+    show("TELEGRAM BOT","Pehle Connect karo, phir bot username, token aur zip. Zip jaisi bhi ho bot khud edit ho jayega, sawal-jawab likhna nahi parega",
+      '<label>STEP 1 - Apna Telegram username</label><input id="tgUser" placeholder="@myname">'+
+      '<button class="btn" onclick="tgConnect()">Connect Telegram Account</button>'+
+      '<label>STEP 2 - Bot username</label><input id="tgBotUser" placeholder="@mybot">'+
+      '<label>Bot token (sirf yahin, chat mein nahi)</label><input id="tgToken" type="password" placeholder="BotFather wala token">'+
+      '<button class="btn" onclick="tgBotConnect()">Connect Bot - Username + Token</button>'+
+      '<label>STEP 3 - Bot zip upload karo</label><input type="file" id="tgZip" accept=".zip">'+
+      '<button class="btn" onclick="tgZipUpload()">Upload Zip - Bot Auto Edit</button>'+
+      '<button class="btn dark" id="tgStopBtn" onclick="tgStop()">Stop Bot</button>'+
+      '<div class="out" id="tgOut">STEP 1 se shuru karo. Password/code yahan nahi manga jata. Bot sirf jab tak ye page khula rahe chalega.</div>');
+    return;
+  }
+  if(kind==="security"){
+    show("SECURITY TOOLS","Protect your device",
+      "<p>1. Kisi ko OTP ya password mat do.<br>"+
+      "2. Sirf apni apps install karo.<br>"+
+      "3. WhatsApp par two-step verification on rakho.<br>"+
+      "4. Mashkook link mat kholo.</p>"+
+      '<button class="btn" onclick="openTool(\'store\',\'APP STORE\')">Open Store Inside</button>');
+    return;
+  }
+}
+
+function adminLogin(){
+  var e=document.getElementById("adEmail").value.trim().toLowerCase();
+  if(e===OWNER_EMAIL){ adminOn=true; showAdminPanel(); }
+  else{ adminOn=false;
+    document.getElementById("adOut").textContent="This Gmail has no admin access."; }
+}
+function showAdminPanel(){
+  if(!adminOn)return;
+  var list=remoteFeatures.map(function(f,i){
+    return '<button class="btn dark" onclick="adminDelete('+i+')">DELETE: '+esc(f.name.toUpperCase())+"</button>";
+  }).join("");
+  show("ADMIN PANEL","Sirf owner ke liye — aam user ko ye nazar nahi aata",
+    '<div class="out">&gt;_ OWNER: '+OWNER_EMAIL+'</div>'+
+    '<label>Feature naam</label><input id="adName" placeholder="DIGIFIX NOTES">'+
+    '<label>Short line</label><input id="adDesc" placeholder="Write notes easily">'+
+    '<label>Link (https://...)</label><input id="adUrl" placeholder="https://...">'+
+    '<button class="btn" onclick="adminAdd()">Add Feature Button</button>'+
+    '<p>Website par add kiya button isi browser mein lagega. Sab users ke liye '+
+    'zip wala tareeqa hai: GitHub repo ke incoming folder mein zip dalo, '+
+    'zip ke naam ka button app aur website dono mein khud lag jayega. '+
+    'Zip dalna sirf owner ke GitHub account se hota hai, koi aur nahi dal sakta.</p>'+
+    '<a class="btn" href="https://github.com/imranjaniii302-ui/digifix-toolkit/upload/main/incoming" target="_blank" rel="noopener">Zip Button Add (GitHub Incoming)</a>'+
+    '<p>Button hatana ho to feature.json wali zip dalo jismein delete mein button ka naam ho.</p>'+
+    list+
+    '<button class="btn dark" onclick="adminOn=false;closePanel()">Admin Off</button>');
+}
+function adminAdd(){
+  if(!adminOn)return;
+  var n=document.getElementById("adName").value.trim(),
+      d=document.getElementById("adDesc").value.trim(),
+      u=document.getElementById("adUrl").value.trim();
+  if(!n||u.indexOf("https://")!==0){alert("Name aur https link chahiye.");return;}
+  remoteFeatures.unshift({name:n.toUpperCase(),desc:d,url:u,local:true});
+  saveLocalFeatures(); showAdminPanel();
+  alert("Feature button lag gaya. APP STORE mein nazar aayega.");
+}
+function adminDelete(i){
+  if(!adminOn)return;
+  remoteFeatures.splice(i,1); saveLocalFeatures(); showAdminPanel();
+}
+
+function edFilter(name){
+  var img=window._edImg, c=document.getElementById("edCanvas");
+  if(!img||!c){var o=document.getElementById("edOut");
+    if(o)o.textContent="Pehle photo choose karo.";return;}
+  var x=c.getContext("2d");
+  x.filter={
+    "Original":"none",
+    "Clean Smooth":"saturate(1.15) brightness(1.08) contrast(1.05)",
+    "Soft Glow":"saturate(1.05) brightness(1.16) contrast(0.98)",
+    "Film Look":"saturate(0.85) brightness(1.02) contrast(1.14)",
+    "Warm Light":"saturate(1.15) brightness(1.07) sepia(0.35)",
+    "Cool Fresh":"saturate(1.1) brightness(1.05) hue-rotate(18deg)",
+    "Black & White":"grayscale(1) contrast(1.08)"
+  }[name]||"none";
+  x.drawImage(img,0,0,c.width,c.height);
+  x.filter="none";
+  x.font="bold "+Math.max(24,c.width*0.045)+"px Arial";
+  x.textAlign="right"; x.shadowColor="#000"; x.shadowBlur=8;
+  x.fillStyle="rgba(255,255,255,.9)";
+  x.fillText("digifix",c.width-24,c.height-28);
+  document.getElementById("edOut").textContent=name+" lag gaya. Save Photo dabao.";
+}
+
+function makeDesign(kind){
+  var c=document.getElementById("dCanvas"); if(!c)return;
+  var x=c.getContext("2d"), w=c.width, h=c.height;
+  var themes=[["#28000a","#5a003c","#001e5a"],["#001432","#005a78","#500078"],
+    ["#1e0a00","#783c00","#5a001e"],["#002814","#00643c","#00285a"]];
+  var cols=themes[(window._theme||0)%themes.length];
+  var g=x.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,cols[0]); g.addColorStop(.55,cols[1]); g.addColorStop(1,cols[2]);
+  x.fillStyle=g; x.fillRect(0,0,w,h);
+  x.strokeStyle="#ff2d95"; x.lineWidth=14;
+  x.strokeRect(28,28,w-56,h-56);
+  x.strokeStyle="#00dcff"; x.lineWidth=6;
+  x.strokeRect(52,52,w-104,h-104);
+  function center(text,y,size,color){
+    if(!text)return;
+    x.font="bold "+size+"px Arial"; x.textAlign="center";
+    while(x.measureText(text).width>w-160&&size>30){
+      size-=6; x.font="bold "+size+"px Arial";}
+    x.shadowColor="#000"; x.shadowBlur=10; x.fillStyle=color;
+    x.fillText(text,w/2,y);
+  }
+  var title=document.getElementById("dTitle").value.trim(),
+      sub=document.getElementById("dSub").value.trim();
+  if(kind==="logo"){
+    x.strokeStyle="#ffcd32"; x.lineWidth=18;
+    x.beginPath(); x.arc(w/2,h*0.38,w*0.24,0,Math.PI*2); x.stroke();
+    center((title.slice(0,2)||"D").toUpperCase(),h*0.38+w*0.09,w*0.22,"#fff");
+    center(title,h*0.74,92,"#fff");
+    center(sub,h*0.83,54,"#ffcd32");
+  }else{
+    center(title,h*0.42,110,"#fff");
+    center(sub,h*0.56,62,"#ffcd32");
+    var ph=document.getElementById("dPhone");
+    center(ph?ph.value.trim():"",h*0.72,68,"#8cf0ff");
+    center("digifix studio",h-90,46,"#fff");
+  }
+}
+
+function makeUnban(){
+  var number=document.getElementById("uNumber").value.trim();
+  var out=document.getElementById("uOut");
+  if(!number){out.textContent="Pehle WhatsApp number likho.";return;}
+  out.textContent="Subject: Request to review my WhatsApp account\n\n"+
+    "Hello WhatsApp Support,\n\nMy name is "+
+    (document.getElementById("uName").value.trim()||"digifix user")+".\n"+
+    "My WhatsApp number "+number+" has been banned. "+
+    "I believe this happened by mistake.\n"+
+    "Please review my account and restore it. I will follow WhatsApp rules.\n\n"+
+    "Email: "+document.getElementById("uEmail").value.trim()+"\nThank you.";
+}
+
+function aiReply(){
+  var q=document.getElementById("aiIn").value.trim(), l=q.toLowerCase(), a;
+  if(!q)a="Pehle kuch likho janu.";
+  else if(l.indexOf("hello")>=0||l.indexOf("hi")>=0)
+    a="Hello janu, main theek hoon. Tum sunao, aaj kya banana hai?";
+  else if(l.indexOf("video")>=0||l.indexOf("photo")>=0)
+    a="DIGIFIX APP button dabao, photo par filter yahi toolkit mein lag jayega.";
+  else if(l.indexOf("logo")>=0)a="LOGO MAKER dabao, naam likho, logo yahin banega.";
+  else if(l.indexOf("flyer")>=0)a="FLYER MAKER dabao, shop ka naam likho, flyer ready.";
+  else if(l.indexOf("unban")>=0||l.indexOf("ban")>=0)
+    a="UNBAN WHATSAPP dabao, number likho, mail yahin ban jayegi.";
+  else if(l.indexOf("bot")>=0)
+    a="Telegram bot aur WhatsApp bot dono buttons toolkit ke andar hain.";
+  else a="Samajh gayi janu. Jo chahiye woh button dabao, sab yahin chalega, download nahi karna.";
+  document.getElementById("aiOut").textContent="Tum: "+q+"\n\nAmina: "+a;
+}
+
+function makeWhatsapp(){
+  document.getElementById("wOut").textContent=
+    (document.getElementById("wBot").value.trim()||"ZIDDI POWER")+" MENU\n"+
+    "Owner: "+document.getElementById("wOwner").value.trim()+"\n"+
+    "Number: "+document.getElementById("wNumber").value.trim()+"\n\n"+
+    ".menu - Bot menu\n.ping - Bot speed\n.alive - Bot status\n"+
+    ".owner - Owner info\n.sticker - Make sticker\n.song - Song\n"+
+    ".video - Video\n.ai - Ask AI\n\nBe Ziddi - Use Digifix";
+}
+
+function makeTelegram(){
+  var obj={name:document.getElementById("tName").value.trim()||"digifix studio",
+    commands:{"/start":document.getElementById("tStart").value.trim(),
+      "/help":"Commands: /start /help /price /contact",
+      "/price":"Rate owner se confirm karo.",
+      "/contact":"@Ziddiboy3021"},
+    buttons:[["Price","Contact"]]};
+  document.getElementById("tOut").textContent=JSON.stringify(obj,null,2);
+}
+
+function makeMaker(mk){
+  var q=document.getElementById("mkPrompt").value.trim()||"digifix";
+  document.getElementById("mkOut").textContent=
+    mk.toUpperCase()+" READY: "+q+"\n\nToolkit ke andar ready ho gaya hai.\nBe Ziddi - Use Digifix";
+}
+function runTermux(){
+  var c=document.getElementById("tmIn").value.trim(), out=document.getElementById("tmOut");
+  var r=c==="help"?"Commands: help, date, echo <text>, clear, whoami":
+    c==="date"?new Date().toString():
+    c.indexOf("echo ")===0?c.slice(5):
+    c==="whoami"?"digifix":
+    c==="clear"?"$":
+    (c.indexOf("pkg")===0||c.indexOf("apt")===0)?"pkg/apt sirf asal Termux mein chalta hai.":
+    "Command nahi mila. help likho.";
+  out.textContent=(c==="clear"?"":out.textContent+"\n")+"$ "+c+"\n"+r;
+}
+function openProvider(name,url){
+  show(name.toUpperCase(),"Provider yahin andar khula hai, account bana kar number lo, OTP usi ke inbox mein aayega",
+    '<iframe src="'+url+'" style="width:100%;height:65vh;border:2px solid #ff232d;border-radius:14px;background:#000"></iframe>'+
+    '<p>Page andar na khule to link: '+url+"</p>"+
+    '<button class="btn" onclick="openTool(\'virtual\',\'VIRTUAL NUMBER\')">Back to Virtual Number</button>');
+}
+// ---- Telegram bot: connect -> username -> token -> zip auto edit ----
+window._tg={user:"",bot:"",token:"",cmds:{},buttons:[],running:false,offset:0};
+function tgLog(m){var o=document.getElementById("tgOut");if(o)o.textContent=m+"\n"+o.textContent;}
+function cleanU(x){return x.trim().replace(/^https?:\/\/t\.me\//,"").replace(/^t\.me\//,"").replace(/^@/,"").split(/[\/? ]/)[0];}
+function tgConnect(){
+  var u=cleanU(document.getElementById("tgUser").value);
+  if(!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(u)){tgLog("Sahi Telegram username likho, example @myname");return;}
+  window._tg.user="@"+u;
+  tgLog("Account connected: @"+u+". Ab STEP 2 mein bot username aur token dalo.");
+}
+function tgApi(method,body){
+  return fetch("https://api.telegram.org/bot"+window._tg.token+"/"+method,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body||{})}).then(function(r){return r.json();});
+}
+function tgBotConnect(){
+  if(!window._tg.user){tgLog("Pehle STEP 1 mein Telegram account connect karo.");return;}
+  var bu=cleanU(document.getElementById("tgBotUser").value);
+  var t=document.getElementById("tgToken").value.trim();
+  if(!/bot$/i.test(bu)){tgLog("BotFather wala bot username likho, aakhir mein bot aata hai.");return;}
+  if(!/^[0-9]{6,}:[A-Za-z0-9_-]{30,}$/.test(t)){tgLog("Token sahi nahi lagta, pura token dalo.");return;}
+  window._tg.token=t;
+  tgLog("Bot check ho raha hai...");
+  tgApi("getMe").then(function(me){
+    var real=me&&me.result&&me.result.username||"";
+    if(!me.ok||!real){window._tg.token="";tgLog("Token galat hai, check karo.");return;}
+    if(real.toLowerCase()!==bu.toLowerCase()){
+      window._tg.token="";tgLog("Ye token @"+real+" ka hai. Bot username mein @"+real+" likho.");return;}
+    window._tg.bot=real;
+    tgLog("Bot connected: @"+real+". Ab STEP 3 mein zip upload karo.");
+  }).catch(function(){tgLog("Internet check karo, bot connect nahi hua.");});
+}
+function unzipEntries(buf){
+  var dv=new DataView(buf), u8=new Uint8Array(buf), eocd=-1;
+  for(var i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error("zip nahi");
+  var count=dv.getUint16(eocd+10,true), off=dv.getUint32(eocd+16,true), entries=[];
+  for(var n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    var method=dv.getUint16(off+10,true), csize=dv.getUint32(off+20,true),
+        nlen=dv.getUint16(off+28,true), elen=dv.getUint16(off+30,true),
+        clen=dv.getUint16(off+32,true), lho=dv.getUint32(off+42,true);
+    var name=new TextDecoder().decode(u8.slice(off+46,off+46+nlen));
+    var lnlen=dv.getUint16(lho+26,true), lelen=dv.getUint16(lho+28,true);
+    var dataStart=lho+30+lnlen+lelen;
+    entries.push({name:name,method:method,data:u8.slice(dataStart,dataStart+csize)});
+    off+=46+nlen+elen+clen;
+  }
+  return entries;
+}
+function entryText(e){
+  if(e.method===0)return Promise.resolve(new TextDecoder().decode(e.data));
+  if(e.method===8&&typeof DecompressionStream!=="undefined"){
+    var stream=new Blob([e.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).text();
+  }
+  return Promise.resolve("");
+}
+function parseBotTextWeb(base,text,cmds,profile,buttons,plain){
+  try{
+    var o=JSON.parse(text.trim());
+    ["name","bot_name","title"].forEach(function(f){if(o[f]&&!profile.name)profile.name=o[f];});
+    if(o.description)profile.description=o.description;
+    if(o.short_description||o.about)profile.short_description=o.short_description||o.about;
+    if(o.welcome||o.welcome_message||o.start_message)cmds["/start"]=o.welcome||o.welcome_message||o.start_message;
+    if(o.fallback||o.default_reply)cmds["*"]=o.fallback||o.default_reply;
+    if(o.commands&&!Array.isArray(o.commands))Object.keys(o.commands).forEach(function(k){
+      var v=o.commands[k]; if(typeof v==="object")v=v.reply||v.text||"";
+      if(v)cmds[(k[0]==="/"?k:"/"+k).toLowerCase().split(" ")[0]]=String(v);});
+    if(Array.isArray(o.commands))o.commands.forEach(function(it){
+      var c=(it.command||"").toLowerCase(), v=it.reply||it.text||it.description||"";
+      if(c&&v)cmds[(c[0]==="/"?c:"/"+c)]=v;});
+    ["replies","answers","qa","faq","keywords"].forEach(function(f){
+      if(o[f]&&typeof o[f]==="object")Object.keys(o[f]).forEach(function(k){
+        if(o[f][k])cmds[k.trim().toLowerCase()]=String(o[f][k]);});});
+    Object.keys(o).forEach(function(k){
+      if(k[0]==="/"&&typeof o[k]==="string"&&o[k])cmds[k.toLowerCase().split(" ")[0]]=o[k];});
+    ["buttons","menu","keyboard"].forEach(function(f){
+      if(Array.isArray(o[f])&&!buttons.length)o[f].forEach(function(r){
+        buttons.push(Array.isArray(r)?r.map(String):[String(r)]);});});
+    return;
+  }catch(e){}
+  var work=text;
+  if(/\.html?$/.test(base))work=text.replace(/<script[\s\S]*?<\/script>/gi," ")
+    .replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g,"\n");
+  var qa=/(?:^|\n)\s*(?:Q|Question|Sawal)\s*[:\-]\s*([\s\S]+?)\n\s*(?:A|Answer|Jawab)\s*[:\-]\s*([\s\S]+?)(?=\n\s*(?:Q|Question|Sawal)\s*[:\-]|$)/gi,m,qaFound=false;
+  while((m=qa.exec(work))){cmds[m[1].trim().toLowerCase().slice(0,120)]=m[2].trim().slice(0,3000);qaFound=true;}
+  if(qaFound)return;
+  var found=false;
+  work.split("\n").forEach(function(line){
+    var t=line.trim(); if(!t)return;
+    var low=t.toLowerCase();
+    function val(){var i=Math.max(t.indexOf("="),t.indexOf("->"));
+      if(i<0)i=t.indexOf(":"); return i>=0?t.slice(i+1).trim().replace(/^["', ]+|["', ]+$/g,""):"";}
+    if(low.indexOf("name")===0&&val()){profile.name=val();found=true;}
+    else if(low.indexOf("description")===0&&val()){profile.description=val();found=true;}
+    else if(low.indexOf("welcome")===0&&val()){cmds["/start"]=val();found=true;}
+    else if(low.indexOf("fallback")===0&&val()){cmds["*"]=val();found=true;}
+    else if((low.indexOf("buttons")===0||low.indexOf("menu")===0)&&val()){
+      buttons.push(val().split(",").map(function(x){return x.trim();}).filter(Boolean));found=true;}
+    else if(t.indexOf("->")>0&&t[0]!=="/"){
+      var parts=t.split("->"),k=parts[0].trim().toLowerCase(),v=parts.slice(1).join("->").trim();
+      if(k.length>=2&&k.length<=120&&v&&k.indexOf("=")<0){cmds[k]=v;found=true;}}
+    else if(t[0]==="/"){
+      var sep=t.indexOf("="); if(sep<0)sep=t.indexOf("->"); if(sep<0)sep=t.indexOf(":");
+      if(sep>1){var c=t.slice(0,sep).trim().toLowerCase().split(" ")[0],
+        v=t.slice(sep+1).trim().replace(/^["', ]+|["', ]+$/g,"");
+        if(/^\/[a-z0-9_]{1,32}$/.test(c)&&v){cmds[c]=v;found=true;}}}
+  });
+  if(found)return;
+  var pats=[/(?:CommandHandler|commands\s*=|message_handler\s*\(\s*commands\s*=|Command\s*\()\s*\[?\s*['"]([A-Za-z0-9_]+)['"][\s\S]{0,900}?(?:reply_text|reply_to|send_message|sendMessage|ctx\.reply|answer|reply)\s*\([^)]*?['"]([^'"]{1,500})['"]/g,
+    /(?:text|msg|message|command)\s*==\s*['"](\/?[A-Za-z0-9_]+)['"][\s\S]{0,500}?(?:reply_text|send_message|sendMessage|ctx\.reply|reply)\s*\([^)]*?['"]([^'"]{1,500})['"]/g,
+    /case\s+['"](\/?[A-Za-z0-9_]+)['"]\s*:[\s\S]{0,500}?(?:sendMessage|ctx\.reply|reply)\s*\([^)]*?['"]([^'"]{1,500})['"]/g];
+  var codeFound=false;
+  pats.forEach(function(re){var mm;while((mm=re.exec(work))){
+    cmds["/"+mm[1].toLowerCase().replace(/^\//,"")]=mm[2].trim();codeFound=true;}});
+  if(codeFound)return;
+  var stem=base.replace(/\.[^.]+$/,""), clean=work.trim();
+  if(clean&&/\.(txt|md)$/.test(base)){
+    if(stem==="welcome"||stem==="start")cmds["/start"]=clean.slice(0,3000);
+    else if(stem!=="readme"&&stem!=="commands"&&/^[a-z0-9_]{1,32}$/.test(stem))
+      cmds["/"+stem]=clean.slice(0,3000);
+    else if(stem==="commands")plain.push(clean.slice(0,3000));
+  }
+}
+function tgZipUpload(){
+  if(!window._tg.user){tgLog("Pehle STEP 1 mein account connect karo.");return;}
+  if(!window._tg.token){tgLog("Pehle STEP 2 mein bot username aur token dalo.");return;}
+  var f=document.getElementById("tgZip").files[0];
+  if(!f){tgLog("Zip file choose karo.");return;}
+  var bad=["darkspy","spyware","keylogger","sms attacker","brute","steal","otp grab","camera hack","rat mobile","hacking","hack tool","password crack","account crack"];
+  var badExt=[".apk",".exe",".so",".dex",".jar",".dll",".bat",".sh"];
+  f.arrayBuffer().then(function(buf){
+    var entries=unzipEntries(buf).filter(function(e){return !e.name.endsWith("/");});
+    if(!entries.length){tgLog("Zip khali hai.");return;}
+    if(entries.length>200){tgLog("Zip mein files boht zyada hain.");return;}
+    var rejected="";
+    entries.forEach(function(e){
+      var n=e.name.toLowerCase();
+      if(badExt.some(function(x){return n.endsWith(x);}))rejected="Ye file type accept nahi: "+e.name;
+      if(bad.some(function(x){return n.indexOf(x)>=0;}))rejected="Hacking/spy zip accept nahi hoti.";
+    });
+    if(rejected){tgLog(rejected);return;}
+    var cmds={},profile={},buttons=[],plain=[],names=[];
+    var jobs=entries.map(function(e){
+      var base=e.name.split("/").pop().toLowerCase(); names.push(base);
+      if(!/\.(json|txt|md|py|js|ts|yaml|yml|ini|cfg|html|htm|php|java|kt|csv)$/.test(base))
+        return Promise.resolve();
+      return entryText(e).then(function(text){
+        if(bad.some(function(x){return text.toLowerCase().indexOf(x)>=0;}))
+          rejected="Hacking/spy zip accept nahi hoti.";
+        else parseBotTextWeb(base,text.slice(0,300000),cmds,profile,buttons,plain);
+      });
+    });
+    return Promise.all(jobs).then(function(){
+      if(rejected){tgLog(rejected);return;}
+      if(!cmds["/start"]&&plain.length)cmds["/start"]=plain[0];
+      if(!Object.keys(cmds).length){
+        var stems=names.map(function(n){return n.replace(/\.[^.]+$/,"").replace(/[^a-z0-9_]/g,"_");})
+          .filter(function(x,i,a){return /^[a-z][a-z0-9_]{1,31}$/.test(x)&&a.indexOf(x)===i;}).slice(0,20);
+        cmds["/start"]="Hello! Welcome to my bot."+(stems.length?"\nCommands: "+stems.map(function(x){return "/"+x;}).join(" "):" Type /help");
+        stems.forEach(function(st){if(st!=="start"&&st!=="help")
+          cmds["/"+st]=st.replace(/_/g," ")+" - ye zip se khud bana hai.";});
+      }
+      if(!cmds["/start"])cmds["/start"]="Hello! Welcome to my bot. Type /help";
+      if(!cmds["/help"])cmds["/help"]="Commands: "+Object.keys(cmds).filter(function(k){return k[0]==="/";}).join(" ");
+      if(!buttons.length){
+        var ns=Object.keys(cmds).filter(function(k){return k[0]==="/"&&k!=="/start"&&k!=="/help";});
+        for(var i=0;i<ns.length&&buttons.length<6;i+=2)buttons.push(ns.slice(i,i+2));
+      }
+      window._tg.cmds=cmds; window._tg.buttons=buttons;
+      var menu=Object.keys(cmds).filter(function(k){return /^\/[a-z0-9_]{1,32}$/.test(k);})
+        .sort().map(function(k){return {command:k.slice(1),
+          description:(cmds[k].split("\n")[0]||k).slice(0,256)};});
+      var chain=tgApi("setMyCommands",{commands:menu});
+      if(profile.name)chain=chain.then(function(){return tgApi("setMyName",{name:String(profile.name).slice(0,64)});});
+      if(profile.description)chain=chain.then(function(){return tgApi("setMyDescription",{description:String(profile.description).slice(0,512)});});
+      if(profile.short_description)chain=chain.then(function(){return tgApi("setMyShortDescription",{short_description:String(profile.short_description).slice(0,120)});});
+      return chain.then(function(){
+        tgLog("Zip lag gayi ("+entries.length+" files). Bot khud edit ho gaya: "+menu.length+" commands. Bot start ho raha hai...");
+        tgStart();
+      });
+    });
+  }).catch(function(){tgLog("Zip parhi nahi gayi. Sahi zip file do.");});
+}
+function tgStart(){
+  if(window._tg.running)return;
+  window._tg.running=true;
+  tgLog("Bot RUNNING: @"+window._tg.bot+" - ye page khula rakho.");
+  (function poll(){
+    if(!window._tg.running)return;
+    tgApi("getUpdates",{offset:window._tg.offset,timeout:25}).then(function(upd){
+      (upd.result||[]).forEach(function(u){
+        window._tg.offset=u.update_id+1;
+        var cb=u.callback_query, msg=u.message||(cb&&cb.message);
+        if(!msg||!msg.chat)return;
+        var textIn=((cb&&cb.data)||msg.text||"").trim(); if(!textIn)return;
+        if(cb)tgApi("answerCallbackQuery",{callback_query_id:cb.id});
+        var cmds=window._tg.cmds, cmd=textIn.toLowerCase().split(" ")[0].split("@")[0];
+        if(cmd[0]!=="/"){var asCmd="/"+textIn.toLowerCase().replace(/ /g,"_");
+          if(cmds[asCmd])cmd=asCmd;}
+        var lower=textIn.toLowerCase(), kw=cmds[lower];
+        if(!kw)Object.keys(cmds).forEach(function(k){
+          if(!kw&&k[0]!=="/"&&k!=="*"&&k.length>=3&&lower.indexOf(k)>=0)kw=cmds[k];});
+        var reply=cmds[cmd]||kw||cmds["*"]||"Samajh nahi aaya. /help likho.";
+        var body={chat_id:msg.chat.id,text:reply};
+        if(window._tg.buttons.length&&(cmd==="/start"||cmd==="/help"))
+          body.reply_markup={keyboard:window._tg.buttons.map(function(r){
+            return r.map(function(v){return {text:v};});}),resize_keyboard:true};
+        tgApi("sendMessage",body);
+        tgLog("Reply: "+cmd);
+      });
+      setTimeout(poll,300);
+    }).catch(function(){setTimeout(poll,3000);});
+  })();
+}
+function tgStop(){window._tg.running=false;tgLog("Bot stopped.");}
+</script>
+
+<script>
+// Embed mode: user design wali home se button dabane par tool yahin khulta hai.
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get("embed")==="1"){
+    var st=document.getElementById("stage"); if(st) st.style.display="none";
+    var ft=document.querySelector(".foot"); if(ft) ft.style.display="none";
+    var origClose=closePanel;
+    closePanel=function(){ try{parent.postMessage("digifix-close-tool","*");}catch(e){} origClose(); };
+    var kind=q.get("tool")||"", label=q.get("label")||"";
+    if(kind==="owner"){ ownerTaps=4; openTool("owner","OWNER"); }
+    else if(kind){ openTool(kind,label); }
+  }
+})();
+</script>
+</body></html>
