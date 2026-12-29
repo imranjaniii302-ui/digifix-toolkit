@@ -7,43 +7,317 @@
 *{box-sizing:border-box}body{margin:0;background:#050508;color:#fff;font-family:Arial,Helvetica,sans-serif}
 .wrap{max-width:560px;margin:0 auto;padding:0 0 28px}
 .stage{position:relative;width:100%;aspect-ratio:1024/1536;background:#000}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.hot{position:absolute;display:block;border-radius:18px;-webkit-tap-highlight-color:transparent}
-.hot:active,.hot:focus{outline:2px solid #fff;box-shadow:0 0 18px #ff232d,0 0 28px #2266ff}
-@keyframes glow{0%{box-shadow:0 0 0 rgba(255,35,45,0)}50%{box-shadow:0 0 16px rgba(255,35,45,.75),0 0 22px rgba(34,102,255,.65)}100%{box-shadow:0 0 0 rgba(255,35,45,0)}}
-.hot:hover{animation:glow 1.1s linear infinite}
-.dl{display:block;margin:16px 14px 6px;padding:16px;text-align:center;text-decoration:none;color:#fff;font-weight:900;font-size:20px;letter-spacing:.5px;border:2px solid #ff232d;border-radius:16px;background:linear-gradient(90deg,#3a0008,#12002e 55%,#00143a);box-shadow:0 0 16px rgba(255,35,45,.55),0 0 20px rgba(34,102,255,.45)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
-.grid a{text-decoration:none;color:#fff;font-weight:800;padding:14px 10px;text-align:center;border-radius:14px;border:2px solid #ff232d;background:#0a0a12}
-.grid a:nth-child(even){border-color:#2266ff}
-.grid small{display:block;color:#ffd21a;font-weight:700;margin-top:4px}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.hot{position:absolute;display:block;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hot path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 86;animation:trace 2.6s linear infinite;filter:drop-shadow(0 0 5px currentColor)}
+@keyframes trace{to{stroke-dashoffset:-100}}
+.panel{display:none;margin:14px;padding:18px;border:2px solid #ff232d;border-radius:18px;background:linear-gradient(160deg,#12002e,#050508 60%,#00143a);box-shadow:0 0 16px rgba(255,35,45,.45),0 0 20px rgba(34,102,255,.35)}
+.panel.open{display:block}
+.panel h2{margin:0 0 6px;font-size:24px;letter-spacing:.5px}
+.panel p{color:#d7d7f2;line-height:1.5}
+.panel label{display:block;margin:12px 0 5px;font-weight:800;color:#ffd21a}
+.panel input,.panel textarea{width:100%;padding:13px;border-radius:12px;border:2px solid #ff2d95;background:#0a0a1c;color:#fff;font-size:16px}
+.btn{display:block;width:100%;margin:12px 0 0;padding:15px;text-align:center;color:#fff;font-weight:900;font-size:17px;border:0;border-radius:14px;background:linear-gradient(90deg,#00cfff,#7b2cff,#ff2d95);cursor:pointer}
+.btn.dark{background:#10102a;border:2px solid #2266ff;color:#8cf0ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .btn{margin:0;padding:14px 8px;font-size:15px}
+canvas{width:100%;height:auto;border-radius:14px;background:#0a0a12;margin-top:12px}
+.out{white-space:pre-wrap;background:#0a0a1c;border:2px solid #2266ff;border-radius:12px;padding:13px;margin-top:12px;line-height:1.5}
 .foot{text-align:center;color:#ccc;padding:8px 14px;font-size:14px}.foot b{color:#ff232d}
 </style></head><body><main class="wrap" id="top">
-<div class="stage">
+<div class="stage" id="stage">
 <img src="toolkit-home.jpg" alt="DIGIFIX Ziddi Boy Toolkit — All In One Toolkit">
-<!-- Same picture, same buttons: tap areas sit exactly on the picture buttons -->
-<a class="hot" aria-label="DIGIFIX APP" style="left:1.5%;top:31.8%;width:47.5%;height:8.6%" href="https://digifixstudio.pythonanywhere.com/app/13"></a>
-<a class="hot" aria-label="APP STORE" style="left:51%;top:31.8%;width:47.5%;height:8.6%" href="https://digifixstudio.pythonanywhere.com/"></a>
-<a class="hot" aria-label="ZIDDI STORE" style="left:1.5%;top:41.2%;width:47.5%;height:8.6%" href="https://ziddiappstore.pythonanywhere.com/"></a>
-<a class="hot" aria-label="UNBAN WHATSAPP" style="left:51%;top:41.2%;width:47.5%;height:8.6%" href="https://ziddiappstore.pythonanywhere.com/app/digifix-unban-mail"></a>
-<a class="hot" aria-label="FLYER MAKER" style="left:1.5%;top:50.6%;width:47.5%;height:8.6%" href="https://ziddiappstore.pythonanywhere.com/app/digifix-flyer-maker"></a>
-<a class="hot" aria-label="LOGO MAKER" style="left:51%;top:50.6%;width:47.5%;height:8.6%" href="https://digifixstudio.pythonanywhere.com/app/17"></a>
-<a class="hot" aria-label="DIGIFIX AI" style="left:1.5%;top:60%;width:47.5%;height:8.6%" href="https://amina-ai-b52d4.web.app"></a>
-<a class="hot" aria-label="WHATSAPP BOT" style="left:51%;top:60%;width:47.5%;height:8.6%" href="https://ziddi-x-zalmi.web.app"></a>
-<a class="hot" aria-label="TELEGRAM BOT" style="left:1.5%;top:69.4%;width:47.5%;height:8.6%" href="https://t.me/Ziddi_Bugbot"></a>
-<a class="hot" aria-label="SECURITY TOOLS" style="left:51%;top:69.4%;width:47.5%;height:8.6%" href="#tools"></a>
-<a class="hot" aria-label="Powerful Tools" style="left:1.5%;top:78.8%;width:97%;height:6.2%" href="#tools"></a>
-<a class="hot" aria-label="Home" style="left:1.5%;top:85.6%;width:24%;height:7%" href="#top"></a>
-<a class="hot" aria-label="Favorites" style="left:26%;top:85.6%;width:24%;height:7%" href="#tools"></a>
-<a class="hot" aria-label="Downloads" style="left:50.5%;top:85.6%;width:24%;height:7%" href="https://github.com/imranjaniii302-ui/digifix-toolkit/releases/download/v2.8/digifix-toolkit.apk"></a>
-<a class="hot" aria-label="About" style="left:75%;top:85.6%;width:23.5%;height:7%" href="#about"></a>
+<!-- Same picture, same buttons. Button dabane par download link / site /
+     browser nahi khulta: tool isi page ke andar neeche khulta hai.
+     Lighting alag gol daira nahi: picture wali laal/neeli/gulabi roshni
+     button ki kinari ke saath saath ghoomti hai. -->
 </div>
-<a class="dl" href="https://github.com/imranjaniii302-ui/digifix-toolkit/releases/download/v2.8/digifix-toolkit.apk">⬇ DOWNLOAD DIGIFIX TOOLKIT APP</a>
-<section class="grid" id="tools">
-<a href="https://www.youtube.com/@digifixstudio">YOUTUBE<small>digifix studio</small></a>
-<a href="https://whatsapp.com/channel/0029VbDdwnhKGGGOSd9rHl1D">WHATSAPP CHANNEL<small>Follow</small></a>
-<a href="https://www.facebook.com/profile.php?id=61595968534749">FACEBOOK<small>Follow</small></a>
-<a href="https://github.com/imranjaniii302-ui/digifix-toolkit">GITHUB<small>Zip add = button lag jayega</small></a>
+
+<section class="panel" id="panel">
+<h2 id="panelTitle">DIGIFIX TOOLKIT</h2>
+<p id="panelSub"></p>
+<div id="panelBody"></div>
+<button class="btn dark" onclick="closePanel()">Back to Toolkit</button>
 </section>
-<p class="foot" id="about">Be Ziddi • Use Digifix<br><b>Digifix Ziddi Boy Toolkit</b> — web aur app ek hi design, ek hi system.</p>
-</main></body></html>
+
+<p class="foot" id="about">Be Ziddi • Use Digifix<br><b>Digifix Ziddi Boy Toolkit</b> — sab tools yahin andar chalte hain, alag download nahi.</p>
+</main>
+<script>
+// Picture buttons ki jagah (wahi purani tap jagah, kuch remove nahi)
+var SPOTS=[
+ ["DIGIFIX APP",1.5,31.8,47.5,8.6,"editor"],
+ ["APP STORE",51,31.8,47.5,8.6,"store"],
+ ["ZIDDI STORE",1.5,41.2,47.5,8.6,"store"],
+ ["UNBAN WHATSAPP",51,41.2,47.5,8.6,"unban"],
+ ["FLYER MAKER",1.5,50.6,47.5,8.6,"flyer"],
+ ["LOGO MAKER",51,50.6,47.5,8.6,"logo"],
+ ["DIGIFIX AI",1.5,60,47.5,8.6,"ai"],
+ ["WHATSAPP BOT",51,60,47.5,8.6,"whatsapp"],
+ ["TELEGRAM BOT",1.5,69.4,47.5,8.6,"telegram"],
+ ["SECURITY TOOLS",51,69.4,47.5,8.6,"security"],
+ ["Powerful Tools",1.5,78.8,97,6.2,"store"],
+ ["Home",1.5,85.6,24,7,"home"],
+ ["Favorites",26,85.6,24,7,"store"],
+ ["Downloads",50.5,85.6,24,7,"store"],
+ ["About",75,85.6,23.5,7,"about"]
+];
+var COLORS=["#ff232d","#2266ff","#ff2d95","#00dcff"];
+var stage=document.getElementById("stage");
+SPOTS.forEach(function(s,i){
+  var b=document.createElement("button");
+  b.className="hot"; b.setAttribute("aria-label",s[0]);
+  b.style.left=s[1]+"%"; b.style.top=s[2]+"%";
+  b.style.width=s[3]+"%"; b.style.height=s[4]+"%";
+  // Button ki kati hui kinari (picture jaisi shape) par ghoomti roshni
+  var svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none">';
+  for(var k=0;k<4;k++){
+    svg+='<path d="M12,3 L88,3 L98,50 L88,97 L12,97 L2,50 Z" pathLength="100" '+
+      'stroke="'+COLORS[k]+'" color="'+COLORS[k]+'" '+
+      'style="animation-delay:'+(-0.65*k - i*0.13)+'s"></path>';
+  }
+  b.innerHTML=svg+"</svg>";
+  b.onclick=function(){openTool(s[5],s[0]);};
+  stage.appendChild(b);
+});
+
+var panel=document.getElementById("panel"),
+    pTitle=document.getElementById("panelTitle"),
+    pSub=document.getElementById("panelSub"),
+    pBody=document.getElementById("panelBody");
+function closePanel(){panel.className="panel";window.scrollTo({top:0,behavior:"smooth"});}
+function show(title,sub,html){
+  pTitle.textContent=title; pSub.textContent=sub; pBody.innerHTML=html;
+  panel.className="panel open";
+  panel.scrollIntoView({behavior:"smooth"});
+}
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function copyText(t,msg){
+  if(navigator.clipboard) navigator.clipboard.writeText(t);
+  alert(msg||"Copy ho gaya.");
+}
+function saveCanvas(id,name){
+  var a=document.createElement("a");
+  a.download=name; a.href=document.getElementById(id).toDataURL("image/png");
+  a.click();
+}
+
+function openTool(kind,label){
+  if(kind==="home"){closePanel();return;}
+  if(kind==="about"){
+    show("ABOUT","Digifix Ziddi Boy Toolkit",
+      "<p>Be Ziddi • Use Digifix. Sab tools isi toolkit ke andar chalte hain: "+
+      "editor, flyer, logo, unban mail, AI, WhatsApp bot, Telegram bot. "+
+      "Button dabane par download link ya alag site nahi khulti.</p>");
+    return;
+  }
+  if(kind==="store"){
+    var items=[["DIGIFIX APP - Photo Editor","editor"],["FLYER MAKER","flyer"],
+      ["LOGO MAKER","logo"],["UNBAN WHATSAPP","unban"],["DIGIFIX AI","ai"],
+      ["WHATSAPP BOT","whatsapp"],["TELEGRAM BOT","telegram"],
+      ["SECURITY TOOLS","security"]];
+    show(label||"APP STORE","Har app yahin toolkit ke andar chalegi, download nahi karna",
+      '<div class="grid">'+items.map(function(it){
+        return '<button class="btn" onclick="openTool(\''+it[1]+'\',\''+it[0]+'\')">'+it[0]+"</button>";
+      }).join("")+"</div>");
+    return;
+  }
+  if(kind==="editor"){
+    show("DIGIFIX APP","Photo editor toolkit ke andar hai, alag app download nahi",
+      '<label>Photo choose karo</label><input type="file" id="edFile" accept="image/*">'+
+      '<canvas id="edCanvas" width="900" height="900"></canvas>'+
+      '<div class="grid" style="margin-top:12px">'+
+      ["Original","Clean Smooth","Soft Glow","Film Look","Warm Light","Cool Fresh","Black & White"]
+        .map(function(f){return '<button class="btn dark" onclick="edFilter(\''+f+'\')">'+f+"</button>";}).join("")+
+      '</div><button class="btn" onclick="saveCanvas(\'edCanvas\',\'digifix-edited.png\')">Save Photo</button>'+
+      '<div class="out" id="edOut">Photo choose karo, filter lagao, save karo.</div>');
+    document.getElementById("edFile").onchange=function(e){
+      var f=e.target.files[0]; if(!f)return;
+      var img=new Image();
+      img.onload=function(){
+        window._edImg=img;
+        var c=document.getElementById("edCanvas");
+        c.width=img.naturalWidth; c.height=img.naturalHeight;
+        edFilter("Original");
+      };
+      img.src=URL.createObjectURL(f);
+    };
+    return;
+  }
+  if(kind==="flyer"||kind==="logo"){
+    var isLogo=kind==="logo";
+    show(isLogo?"LOGO MAKER":"FLYER MAKER","Yahin banao, yahin save karo, download nahi",
+      '<label>Title</label><input id="dTitle" value="'+(isLogo?"digifix":"Meri Shop")+'">'+
+      '<label>Neeche wali line</label><input id="dSub" value="Be Ziddi - Use Digifix">'+
+      (isLogo?"":'<label>Phone / naam</label><input id="dPhone" value="">')+
+      '<canvas id="dCanvas" width="1080" height="'+(isLogo?1080:1350)+'"></canvas>'+
+      '<button class="btn" onclick="makeDesign(\''+kind+'\')">Make Design</button>'+
+      '<button class="btn dark" onclick="window._theme=(window._theme||0)+1;makeDesign(\''+kind+'\')">Change Color Theme</button>'+
+      '<button class="btn" onclick="saveCanvas(\'dCanvas\',\'digifix-'+kind+'.png\')">Save Design</button>');
+    makeDesign(kind);
+    return;
+  }
+  if(kind==="unban"){
+    show("UNBAN WHATSAPP","Unban mail yahin banao, copy karke apni mail se bhejo",
+      '<label>Your name</label><input id="uName">'+
+      '<label>WhatsApp number with country code</label><input id="uNumber" placeholder="+92...">'+
+      '<label>Your email</label><input id="uEmail">'+
+      '<button class="btn" onclick="makeUnban()">Make Unban Mail</button>'+
+      '<div class="out" id="uOut">Make dabao, mail yahin banegi.</div>'+
+      '<button class="btn" onclick="copyText(document.getElementById(\'uOut\').textContent,\'Mail copy ho gayi. support@whatsapp.com par bhejo.\')">Copy Mail</button>'+
+      '<p>OTP ya password kabhi kisi ko mat do. Unban ki guarantee nahi, faisla WhatsApp ka hota hai.</p>');
+    return;
+  }
+  if(kind==="ai"){
+    show("DIGIFIX AI","Amina yahin toolkit ke andar hai",
+      '<div class="out" id="aiOut">Amina: Hello janu, main digifix AI hoon. Kya madad karun?</div>'+
+      '<label>Yahan likho</label><input id="aiIn" placeholder="Hello Amina">'+
+      '<button class="btn" onclick="aiReply()">Send</button>');
+    return;
+  }
+  if(kind==="whatsapp"){
+    show("WHATSAPP BOT","Bot maker toolkit ke andar hai",
+      '<label>Bot ka naam</label><input id="wBot" value="ZIDDI POWER">'+
+      '<label>Owner ka naam</label><input id="wOwner" value="digifix studio">'+
+      '<label>WhatsApp number with country code</label><input id="wNumber" placeholder="+92...">'+
+      '<button class="btn" onclick="makeWhatsapp()">Make Bot Menu</button>'+
+      '<div class="out" id="wOut">Make dabao, bot menu yahin banega.</div>'+
+      '<button class="btn" onclick="copyText(document.getElementById(\'wOut\').textContent,\'Bot menu copy ho gaya.\')">Copy Bot Menu</button>'+
+      '<p>Pair code server se banta hai. Number sirf apna lagao, pair code kisi ko mat do, number band honay ka risk rehta hai.</p>');
+    return;
+  }
+  if(kind==="telegram"){
+    show("TELEGRAM BOT","Bot editor ka system toolkit app ke andar hai",
+      "<p>STEP 1: Telegram account connect karo.<br>"+
+      "STEP 2: Bot username aur token sirf app mein dalo, chat mein nahi.<br>"+
+      "STEP 3: Bot zip upload karo, bot khud edit aur start ho jayega.</p>"+
+      '<label>Bot ka naam</label><input id="tName" value="digifix studio">'+
+      '<label>Start jawab</label><input id="tStart" value="Hello, welcome to digifix studio">'+
+      '<button class="btn" onclick="makeTelegram()">Make Bot File Text</button>'+
+      '<div class="out" id="tOut">Make dabao, bot.json ka text yahin banega.</div>'+
+      '<button class="btn" onclick="copyText(document.getElementById(\'tOut\').textContent,\'Bot text copy ho gaya.\')">Copy Bot Text</button>');
+    return;
+  }
+  if(kind==="security"){
+    show("SECURITY TOOLS","Protect your device",
+      "<p>1. Kisi ko OTP ya password mat do.<br>"+
+      "2. Sirf apni apps install karo.<br>"+
+      "3. WhatsApp par two-step verification on rakho.<br>"+
+      "4. Mashkook link mat kholo.</p>"+
+      '<button class="btn" onclick="openTool(\'store\',\'APP STORE\')">Open Store Inside</button>');
+    return;
+  }
+}
+
+function edFilter(name){
+  var img=window._edImg, c=document.getElementById("edCanvas");
+  if(!img||!c){var o=document.getElementById("edOut");
+    if(o)o.textContent="Pehle photo choose karo.";return;}
+  var x=c.getContext("2d");
+  x.filter={
+    "Original":"none",
+    "Clean Smooth":"saturate(1.15) brightness(1.08) contrast(1.05)",
+    "Soft Glow":"saturate(1.05) brightness(1.16) contrast(0.98)",
+    "Film Look":"saturate(0.85) brightness(1.02) contrast(1.14)",
+    "Warm Light":"saturate(1.15) brightness(1.07) sepia(0.35)",
+    "Cool Fresh":"saturate(1.1) brightness(1.05) hue-rotate(18deg)",
+    "Black & White":"grayscale(1) contrast(1.08)"
+  }[name]||"none";
+  x.drawImage(img,0,0,c.width,c.height);
+  x.filter="none";
+  x.font="bold "+Math.max(24,c.width*0.045)+"px Arial";
+  x.textAlign="right"; x.shadowColor="#000"; x.shadowBlur=8;
+  x.fillStyle="rgba(255,255,255,.9)";
+  x.fillText("digifix",c.width-24,c.height-28);
+  document.getElementById("edOut").textContent=name+" lag gaya. Save Photo dabao.";
+}
+
+function makeDesign(kind){
+  var c=document.getElementById("dCanvas"); if(!c)return;
+  var x=c.getContext("2d"), w=c.width, h=c.height;
+  var themes=[["#28000a","#5a003c","#001e5a"],["#001432","#005a78","#500078"],
+    ["#1e0a00","#783c00","#5a001e"],["#002814","#00643c","#00285a"]];
+  var cols=themes[(window._theme||0)%themes.length];
+  var g=x.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,cols[0]); g.addColorStop(.55,cols[1]); g.addColorStop(1,cols[2]);
+  x.fillStyle=g; x.fillRect(0,0,w,h);
+  x.strokeStyle="#ff2d95"; x.lineWidth=14;
+  x.strokeRect(28,28,w-56,h-56);
+  x.strokeStyle="#00dcff"; x.lineWidth=6;
+  x.strokeRect(52,52,w-104,h-104);
+  function center(text,y,size,color){
+    if(!text)return;
+    x.font="bold "+size+"px Arial"; x.textAlign="center";
+    while(x.measureText(text).width>w-160&&size>30){
+      size-=6; x.font="bold "+size+"px Arial";}
+    x.shadowColor="#000"; x.shadowBlur=10; x.fillStyle=color;
+    x.fillText(text,w/2,y);
+  }
+  var title=document.getElementById("dTitle").value.trim(),
+      sub=document.getElementById("dSub").value.trim();
+  if(kind==="logo"){
+    x.strokeStyle="#ffcd32"; x.lineWidth=18;
+    x.beginPath(); x.arc(w/2,h*0.38,w*0.24,0,Math.PI*2); x.stroke();
+    center((title.slice(0,2)||"D").toUpperCase(),h*0.38+w*0.09,w*0.22,"#fff");
+    center(title,h*0.74,92,"#fff");
+    center(sub,h*0.83,54,"#ffcd32");
+  }else{
+    center(title,h*0.42,110,"#fff");
+    center(sub,h*0.56,62,"#ffcd32");
+    var ph=document.getElementById("dPhone");
+    center(ph?ph.value.trim():"",h*0.72,68,"#8cf0ff");
+    center("digifix studio",h-90,46,"#fff");
+  }
+}
+
+function makeUnban(){
+  var number=document.getElementById("uNumber").value.trim();
+  var out=document.getElementById("uOut");
+  if(!number){out.textContent="Pehle WhatsApp number likho.";return;}
+  out.textContent="Subject: Request to review my WhatsApp account\n\n"+
+    "Hello WhatsApp Support,\n\nMy name is "+
+    (document.getElementById("uName").value.trim()||"digifix user")+".\n"+
+    "My WhatsApp number "+number+" has been banned. "+
+    "I believe this happened by mistake.\n"+
+    "Please review my account and restore it. I will follow WhatsApp rules.\n\n"+
+    "Email: "+document.getElementById("uEmail").value.trim()+"\nThank you.";
+}
+
+function aiReply(){
+  var q=document.getElementById("aiIn").value.trim(), l=q.toLowerCase(), a;
+  if(!q)a="Pehle kuch likho janu.";
+  else if(l.indexOf("hello")>=0||l.indexOf("hi")>=0)
+    a="Hello janu, main theek hoon. Tum sunao, aaj kya banana hai?";
+  else if(l.indexOf("video")>=0||l.indexOf("photo")>=0)
+    a="DIGIFIX APP button dabao, photo par filter yahi toolkit mein lag jayega.";
+  else if(l.indexOf("logo")>=0)a="LOGO MAKER dabao, naam likho, logo yahin banega.";
+  else if(l.indexOf("flyer")>=0)a="FLYER MAKER dabao, shop ka naam likho, flyer ready.";
+  else if(l.indexOf("unban")>=0||l.indexOf("ban")>=0)
+    a="UNBAN WHATSAPP dabao, number likho, mail yahin ban jayegi.";
+  else if(l.indexOf("bot")>=0)
+    a="Telegram bot aur WhatsApp bot dono buttons toolkit ke andar hain.";
+  else a="Samajh gayi janu. Jo chahiye woh button dabao, sab yahin chalega, download nahi karna.";
+  document.getElementById("aiOut").textContent="Tum: "+q+"\n\nAmina: "+a;
+}
+
+function makeWhatsapp(){
+  document.getElementById("wOut").textContent=
+    (document.getElementById("wBot").value.trim()||"ZIDDI POWER")+" MENU\n"+
+    "Owner: "+document.getElementById("wOwner").value.trim()+"\n"+
+    "Number: "+document.getElementById("wNumber").value.trim()+"\n\n"+
+    ".menu - Bot menu\n.ping - Bot speed\n.alive - Bot status\n"+
+    ".owner - Owner info\n.sticker - Make sticker\n.song - Song\n"+
+    ".video - Video\n.ai - Ask AI\n\nBe Ziddi - Use Digifix";
+}
+
+function makeTelegram(){
+  var obj={name:document.getElementById("tName").value.trim()||"digifix studio",
+    commands:{"/start":document.getElementById("tStart").value.trim(),
+      "/help":"Commands: /start /help /price /contact",
+      "/price":"Rate owner se confirm karo.",
+      "/contact":"@Ziddiboy3021"},
+    buttons:[["Price","Contact"]]};
+  document.getElementById("tOut").textContent=JSON.stringify(obj,null,2);
+}
+</script>
+</body></html>
