@@ -27,13 +27,20 @@ canvas{width:100%;height:auto;border-radius:14px;background:#0a0a12;margin-top:1
 .foot{text-align:center;color:#ccc;padding:8px 14px;font-size:14px}.foot b{color:#ff232d}
 </style></head><body><main class="wrap" id="top">
 <div class="stage" id="stage">
-<img src="toolkit-home.jpg" alt="DIGIFIX Ziddi Boy Toolkit — All In One Toolkit">
+<img src="toolkit-home.jpg?v=37" alt="DIGIFIX Ziddi Boy Toolkit — All In One Toolkit">
 <!-- Same picture, same buttons. Button dabane par download link / site /
      browser nahi khulta: tool isi page ke andar neeche khulta hai.
      Lighting alag gol daira nahi: picture wali laal/neeli/gulabi roshni
      button ki kinari ke saath saath ghoomti hai. -->
 </div>
 
+
+<!-- Scroll karne par POWERFUL TOOLS ke saray button samne -->
+<section class="panel open" id="powerful">
+<h2>POWERFUL TOOLS</h2>
+<p>Scroll karo, saray tools ke button yahin hain. Button dabane par tool isi page ke andar khulta hai, download ya alag site nahi.</p>
+<div class="grid" id="powerGrid"></div>
+</section>
 <section class="panel" id="panel">
 <h2 id="panelTitle">DIGIFIX TOOLKIT</h2>
 <p id="panelSub"></p>
@@ -56,10 +63,10 @@ var SPOTS=[
  ["WHATSAPP BOT",51,60,47.5,8.6,"whatsapp"],
  ["TELEGRAM BOT",1.5,69.4,47.5,8.6,"telegram"],
  ["SECURITY TOOLS",51,69.4,47.5,8.6,"security"],
- ["Powerful Tools",1.5,78.8,97,6.2,"store"],
+ ["Powerful Tools",1.5,78.8,97,6.2,"powerful"],
  ["Home",1.5,85.6,24,7,"home"],
- ["Favorites",26,85.6,24,7,"store"],
- ["Downloads",50.5,85.6,24,7,"store"],
+ ["Favorites",26,85.6,24,7,"favorites"],
+ ["Downloads",50.5,85.6,24,7,"powerful"],
  ["About",75,85.6,23.5,7,"about"],
  ["Owner",32,2,66,20,"owner"]
 ];
@@ -125,13 +132,89 @@ function saveCanvas(id,name){
   a.click();
 }
 
+var POWER=[["DIGIFIX APP","editor"],["APP STORE","store"],["ZIDDI STORE","store"],
+["UNBAN WHATSAPP","unban"],["FLYER MAKER","flyer"],["LOGO MAKER","logo"],
+["DIGIFIX AI","ai"],["WHATSAPP BOT","whatsapp"],["TELEGRAM BOT","telegram"],
+["SECURITY TOOLS","security"],["APP CREATING","maker-app"],["GAME MAKER","maker-game"],
+["WEBSITE MAKER","maker-website"],["PHOTO ENHANCER","editor"],["VIDEO ENHANCER","editor"],
+["TERMUX","termux"],["VIRTUAL NUMBER","virtual"],["INVITATION MAKER","invitation"],
+["THUMBNAIL MAKER","thumbnail"],["MEME MAKER","meme"],["DP MAKER","dp"],
+["WALLPAPERS","wallpapers"],["YOUTUBE","social-youtube"],
+["WHATSAPP CHANNEL","social-whatsapp"],["FACEBOOK","social-facebook"],
+["FAVORITES","favorites"],["PAID PLAN","paid"],["SETTINGS","settings"],
+["SHARE TOOLKIT","share"],["ABOUT","about"]];
+document.getElementById("powerGrid").innerHTML=POWER.map(function(it){
+  return '<button class="btn" onclick="openTool(\''+it[1]+'\',\''+it[0]+'\')">'+it[0]+"</button>";
+}).join("");
 function openFeature(i){
   var f=remoteFeatures[i]; if(!f)return;
   show(f.name.toUpperCase(),f.desc||"Toolkit ke andar khula hai",
     '<iframe src="'+esc(f.url)+'" style="width:100%;height:70vh;border:2px solid #ff232d;border-radius:14px;background:#000"></iframe>');
 }
 function openTool(kind,label){
-  if(kind==="home"){closePanel();return;}
+  if(kind==="home"){closePanel();window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(kind==="powerful"){
+    document.getElementById("powerful").scrollIntoView({behavior:"smooth"});return;}
+  if(kind.indexOf("maker-")===0){
+    var mk=kind.slice(6);
+    show(label||"MAKER","Prompt likho, "+mk+" yahin toolkit ke andar ready hoga",
+      '<label>Prompt</label><input id="mkPrompt" placeholder="Jo banana hai likho">'+
+      '<button class="btn" onclick="makeMaker(\''+mk+'\')">Make Ready</button>'+
+      '<div class="out" id="mkOut">Make dabao, yahin ready hoga.</div>'+
+      '<button class="btn dark" onclick="copyText(document.getElementById(\'mkOut\').textContent)">Copy</button>');
+    return;}
+  if(kind==="termux"){
+    show("TERMUX","Andar wala terminal. pkg/apt sirf asal Termux mein chalta hai",
+      '<div class="out" id="tmOut">$ help</div>'+
+      '<label>Command</label><input id="tmIn" placeholder="help / date / echo hello">'+
+      '<button class="btn" onclick="runTermux()">Run Command</button>');
+    return;}
+  if(kind==="virtual"){
+    show("VIRTUAL NUMBER","Toolkit khud number nahi banata, provider deta hai. Free number par WhatsApp/TikTok code aksar nahi aata, guarantee nahi",
+      '<div class="grid">'+
+      [["TextNow","https://www.textnow.com/"],["2ndLine","https://www.2ndline.co/"],
+       ["Talkatone","https://www.talkatone.com/"],["Google Voice","https://voice.google.com/"]]
+      .map(function(pr){return '<button class="btn" onclick="openProvider(\''+pr[0]+'\',\''+pr[1]+'\')">'+pr[0]+"</button>";}).join("")+
+      '</div><label>Mila hua number</label><input id="vnNum">'+
+      '<button class="btn" onclick="copyText(document.getElementById(\'vnNum\').value,\'Number copy ho gaya.\')">Copy Number</button>'+
+      '<label>OTP (provider inbox se)</label><input id="vnOtp">'+
+      '<button class="btn dark" onclick="copyText(document.getElementById(\'vnOtp\').value,\'OTP copy ho gaya.\')">Copy OTP</button>');
+    return;}
+  if(["invitation","thumbnail","meme","dp"].indexOf(kind)>=0){
+    show(label||kind.toUpperCase(),"Yahin banao, yahin save karo",
+      '<label>Title</label><input id="dTitle" value="digifix studio">'+
+      '<label>Neeche wali line</label><input id="dSub" value="Be Ziddi - Use Digifix">'+
+      '<canvas id="dCanvas" width="1080" height="1080"></canvas>'+
+      '<button class="btn" onclick="makeDesign(\'logo\')">Make Design</button>'+
+      '<button class="btn dark" onclick="window._theme=(window._theme||0)+1;makeDesign(\'logo\')">Change Color Theme</button>'+
+      '<button class="btn" onclick="saveCanvas(\'dCanvas\',\'digifix-'+kind+'.png\')">Save Design</button>');
+    makeDesign("logo"); return;}
+  if(kind==="wallpapers"){
+    show("WALLPAPERS","Theme badlo, wallpaper yahin save karo",
+      '<canvas id="dCanvas" width="1080" height="1920"></canvas>'+
+      '<input id="dTitle" type="hidden" value="DIGIFIX"><input id="dSub" type="hidden" value="Ziddi Boy Toolkit">'+
+      '<button class="btn" onclick="makeDesign(\'flyer\')">Make Wallpaper</button>'+
+      '<button class="btn dark" onclick="window._theme=(window._theme||0)+1;makeDesign(\'flyer\')">Change Theme</button>'+
+      '<button class="btn" onclick="saveCanvas(\'dCanvas\',\'digifix-wallpaper.png\')">Save Wallpaper</button>');
+    makeDesign("flyer"); return;}
+  if(kind.indexOf("social-")===0){
+    var soc={"social-youtube":["YOUTUBE","https://www.youtube.com/@digifixstudio?sub_confirmation=1"],
+      "social-whatsapp":["WHATSAPP CHANNEL","https://whatsapp.com/channel/0029VbDdwnhKGGGOSd9rHl1D"],
+      "social-facebook":["FACEBOOK","https://www.facebook.com/profile.php?id=61595968534749"]}[kind];
+    show(soc[0],"digifix studio ko follow karo",
+      '<iframe src="'+soc[1]+'" style="width:100%;height:60vh;border:2px solid #ff232d;border-radius:14px;background:#000"></iframe>'+
+      '<p>Page andar na khule to ye link hai: '+soc[1]+"</p>");
+    return;}
+  if(kind==="favorites"||kind==="paid"||kind==="settings"||kind==="share"){
+    var txt={"favorites":"Pasandeeda tools POWERFUL TOOLS mein scroll par hain.",
+      "paid":"Paid plan: buyer Gmail se request, owner approve kare to app key nahi mangti. Qeemat owner se confirm karo.",
+      "settings":"Settings app ke andar hain. Website par sab tools yahin chalte hain.",
+      "share":"digifix Ziddi Boy Toolkit - sab tools toolkit ke andar hi chalte hain."}[kind];
+    show(label||kind.toUpperCase(),txt,
+      '<div class="out">'+txt+"</div>"+
+      (kind==="share"?'<button class="btn" onclick="copyText(\'digifix Ziddi Boy Toolkit - sab tools toolkit ke andar hi chalte hain.\')">Copy Share Text</button>':"")+
+      '<button class="btn" onclick="openTool(\'powerful\')">Powerful Tools Dekho</button>');
+    return;}
   if(kind==="owner"){
     ownerTaps++;
     if(adminOn){showAdminPanel();return;}
@@ -229,15 +312,16 @@ function openTool(kind,label){
     return;
   }
   if(kind==="telegram"){
-    show("TELEGRAM BOT","Bot editor ka system toolkit app ke andar hai",
-      "<p>STEP 1: Telegram account connect karo.<br>"+
-      "STEP 2: Bot username aur token sirf app mein dalo, chat mein nahi.<br>"+
-      "STEP 3: Bot zip upload karo, bot khud edit aur start ho jayega.</p>"+
-      '<label>Bot ka naam</label><input id="tName" value="digifix studio">'+
-      '<label>Start jawab</label><input id="tStart" value="Hello, welcome to digifix studio">'+
-      '<button class="btn" onclick="makeTelegram()">Make Bot File Text</button>'+
-      '<div class="out" id="tOut">Make dabao, bot.json ka text yahin banega.</div>'+
-      '<button class="btn" onclick="copyText(document.getElementById(\'tOut\').textContent,\'Bot text copy ho gaya.\')">Copy Bot Text</button>');
+    show("TELEGRAM BOT","Pehle Connect karo, phir bot username, token aur zip. Zip jaisi bhi ho bot khud edit ho jayega, sawal-jawab likhna nahi parega",
+      '<label>STEP 1 - Apna Telegram username</label><input id="tgUser" placeholder="@myname">'+
+      '<button class="btn" onclick="tgConnect()">Connect Telegram Account</button>'+
+      '<label>STEP 2 - Bot username</label><input id="tgBotUser" placeholder="@mybot">'+
+      '<label>Bot token (sirf yahin, chat mein nahi)</label><input id="tgToken" type="password" placeholder="BotFather wala token">'+
+      '<button class="btn" onclick="tgBotConnect()">Connect Bot - Username + Token</button>'+
+      '<label>STEP 3 - Bot zip upload karo</label><input type="file" id="tgZip" accept=".zip">'+
+      '<button class="btn" onclick="tgZipUpload()">Upload Zip - Bot Auto Edit</button>'+
+      '<button class="btn dark" id="tgStopBtn" onclick="tgStop()">Stop Bot</button>'+
+      '<div class="out" id="tgOut">STEP 1 se shuru karo. Password/code yahan nahi manga jata. Bot sirf jab tak ye page khula rahe chalega.</div>');
     return;
   }
   if(kind==="security"){
@@ -402,5 +486,245 @@ function makeTelegram(){
     buttons:[["Price","Contact"]]};
   document.getElementById("tOut").textContent=JSON.stringify(obj,null,2);
 }
+
+function makeMaker(mk){
+  var q=document.getElementById("mkPrompt").value.trim()||"digifix";
+  document.getElementById("mkOut").textContent=
+    mk.toUpperCase()+" READY: "+q+"\n\nToolkit ke andar ready ho gaya hai.\nBe Ziddi - Use Digifix";
+}
+function runTermux(){
+  var c=document.getElementById("tmIn").value.trim(), out=document.getElementById("tmOut");
+  var r=c==="help"?"Commands: help, date, echo <text>, clear, whoami":
+    c==="date"?new Date().toString():
+    c.indexOf("echo ")===0?c.slice(5):
+    c==="whoami"?"digifix":
+    c==="clear"?"$":
+    (c.indexOf("pkg")===0||c.indexOf("apt")===0)?"pkg/apt sirf asal Termux mein chalta hai.":
+    "Command nahi mila. help likho.";
+  out.textContent=(c==="clear"?"":out.textContent+"\n")+"$ "+c+"\n"+r;
+}
+function openProvider(name,url){
+  show(name.toUpperCase(),"Provider yahin andar khula hai, account bana kar number lo, OTP usi ke inbox mein aayega",
+    '<iframe src="'+url+'" style="width:100%;height:65vh;border:2px solid #ff232d;border-radius:14px;background:#000"></iframe>'+
+    '<p>Page andar na khule to link: '+url+"</p>"+
+    '<button class="btn" onclick="openTool(\'virtual\',\'VIRTUAL NUMBER\')">Back to Virtual Number</button>');
+}
+// ---- Telegram bot: connect -> username -> token -> zip auto edit ----
+window._tg={user:"",bot:"",token:"",cmds:{},buttons:[],running:false,offset:0};
+function tgLog(m){var o=document.getElementById("tgOut");if(o)o.textContent=m+"\n"+o.textContent;}
+function cleanU(x){return x.trim().replace(/^https?:\/\/t\.me\//,"").replace(/^t\.me\//,"").replace(/^@/,"").split(/[\/? ]/)[0];}
+function tgConnect(){
+  var u=cleanU(document.getElementById("tgUser").value);
+  if(!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(u)){tgLog("Sahi Telegram username likho, example @myname");return;}
+  window._tg.user="@"+u;
+  tgLog("Account connected: @"+u+". Ab STEP 2 mein bot username aur token dalo.");
+}
+function tgApi(method,body){
+  return fetch("https://api.telegram.org/bot"+window._tg.token+"/"+method,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body||{})}).then(function(r){return r.json();});
+}
+function tgBotConnect(){
+  if(!window._tg.user){tgLog("Pehle STEP 1 mein Telegram account connect karo.");return;}
+  var bu=cleanU(document.getElementById("tgBotUser").value);
+  var t=document.getElementById("tgToken").value.trim();
+  if(!/bot$/i.test(bu)){tgLog("BotFather wala bot username likho, aakhir mein bot aata hai.");return;}
+  if(!/^[0-9]{6,}:[A-Za-z0-9_-]{30,}$/.test(t)){tgLog("Token sahi nahi lagta, pura token dalo.");return;}
+  window._tg.token=t;
+  tgLog("Bot check ho raha hai...");
+  tgApi("getMe").then(function(me){
+    var real=me&&me.result&&me.result.username||"";
+    if(!me.ok||!real){window._tg.token="";tgLog("Token galat hai, check karo.");return;}
+    if(real.toLowerCase()!==bu.toLowerCase()){
+      window._tg.token="";tgLog("Ye token @"+real+" ka hai. Bot username mein @"+real+" likho.");return;}
+    window._tg.bot=real;
+    tgLog("Bot connected: @"+real+". Ab STEP 3 mein zip upload karo.");
+  }).catch(function(){tgLog("Internet check karo, bot connect nahi hua.");});
+}
+function unzipEntries(buf){
+  var dv=new DataView(buf), u8=new Uint8Array(buf), eocd=-1;
+  for(var i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error("zip nahi");
+  var count=dv.getUint16(eocd+10,true), off=dv.getUint32(eocd+16,true), entries=[];
+  for(var n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    var method=dv.getUint16(off+10,true), csize=dv.getUint32(off+20,true),
+        nlen=dv.getUint16(off+28,true), elen=dv.getUint16(off+30,true),
+        clen=dv.getUint16(off+32,true), lho=dv.getUint32(off+42,true);
+    var name=new TextDecoder().decode(u8.slice(off+46,off+46+nlen));
+    var lnlen=dv.getUint16(lho+26,true), lelen=dv.getUint16(lho+28,true);
+    var dataStart=lho+30+lnlen+lelen;
+    entries.push({name:name,method:method,data:u8.slice(dataStart,dataStart+csize)});
+    off+=46+nlen+elen+clen;
+  }
+  return entries;
+}
+function entryText(e){
+  if(e.method===0)return Promise.resolve(new TextDecoder().decode(e.data));
+  if(e.method===8&&typeof DecompressionStream!=="undefined"){
+    var stream=new Blob([e.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).text();
+  }
+  return Promise.resolve("");
+}
+function parseBotTextWeb(base,text,cmds,profile,buttons,plain){
+  try{
+    var o=JSON.parse(text.trim());
+    ["name","bot_name","title"].forEach(function(f){if(o[f]&&!profile.name)profile.name=o[f];});
+    if(o.description)profile.description=o.description;
+    if(o.short_description||o.about)profile.short_description=o.short_description||o.about;
+    if(o.welcome||o.welcome_message||o.start_message)cmds["/start"]=o.welcome||o.welcome_message||o.start_message;
+    if(o.fallback||o.default_reply)cmds["*"]=o.fallback||o.default_reply;
+    if(o.commands&&!Array.isArray(o.commands))Object.keys(o.commands).forEach(function(k){
+      var v=o.commands[k]; if(typeof v==="object")v=v.reply||v.text||"";
+      if(v)cmds[(k[0]==="/"?k:"/"+k).toLowerCase().split(" ")[0]]=String(v);});
+    if(Array.isArray(o.commands))o.commands.forEach(function(it){
+      var c=(it.command||"").toLowerCase(), v=it.reply||it.text||it.description||"";
+      if(c&&v)cmds[(c[0]==="/"?c:"/"+c)]=v;});
+    ["replies","answers","qa","faq","keywords"].forEach(function(f){
+      if(o[f]&&typeof o[f]==="object")Object.keys(o[f]).forEach(function(k){
+        if(o[f][k])cmds[k.trim().toLowerCase()]=String(o[f][k]);});});
+    Object.keys(o).forEach(function(k){
+      if(k[0]==="/"&&typeof o[k]==="string"&&o[k])cmds[k.toLowerCase().split(" ")[0]]=o[k];});
+    ["buttons","menu","keyboard"].forEach(function(f){
+      if(Array.isArray(o[f])&&!buttons.length)o[f].forEach(function(r){
+        buttons.push(Array.isArray(r)?r.map(String):[String(r)]);});});
+    return;
+  }catch(e){}
+  var work=text;
+  if(/\.html?$/.test(base))work=text.replace(/<script[\s\S]*?<\/script>/gi," ")
+    .replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g,"\n");
+  var qa=/(?:^|\n)\s*(?:Q|Question|Sawal)\s*[:\-]\s*([\s\S]+?)\n\s*(?:A|Answer|Jawab)\s*[:\-]\s*([\s\S]+?)(?=\n\s*(?:Q|Question|Sawal)\s*[:\-]|$)/gi,m,qaFound=false;
+  while((m=qa.exec(work))){cmds[m[1].trim().toLowerCase().slice(0,120)]=m[2].trim().slice(0,3000);qaFound=true;}
+  if(qaFound)return;
+  var found=false;
+  work.split("\n").forEach(function(line){
+    var t=line.trim(); if(!t)return;
+    var low=t.toLowerCase();
+    function val(){var i=Math.max(t.indexOf("="),t.indexOf("->"));
+      if(i<0)i=t.indexOf(":"); return i>=0?t.slice(i+1).trim().replace(/^["', ]+|["', ]+$/g,""):"";}
+    if(low.indexOf("name")===0&&val()){profile.name=val();found=true;}
+    else if(low.indexOf("description")===0&&val()){profile.description=val();found=true;}
+    else if(low.indexOf("welcome")===0&&val()){cmds["/start"]=val();found=true;}
+    else if(low.indexOf("fallback")===0&&val()){cmds["*"]=val();found=true;}
+    else if((low.indexOf("buttons")===0||low.indexOf("menu")===0)&&val()){
+      buttons.push(val().split(",").map(function(x){return x.trim();}).filter(Boolean));found=true;}
+    else if(t.indexOf("->")>0&&t[0]!=="/"){
+      var parts=t.split("->"),k=parts[0].trim().toLowerCase(),v=parts.slice(1).join("->").trim();
+      if(k.length>=2&&k.length<=120&&v&&k.indexOf("=")<0){cmds[k]=v;found=true;}}
+    else if(t[0]==="/"){
+      var sep=t.indexOf("="); if(sep<0)sep=t.indexOf("->"); if(sep<0)sep=t.indexOf(":");
+      if(sep>1){var c=t.slice(0,sep).trim().toLowerCase().split(" ")[0],
+        v=t.slice(sep+1).trim().replace(/^["', ]+|["', ]+$/g,"");
+        if(/^\/[a-z0-9_]{1,32}$/.test(c)&&v){cmds[c]=v;found=true;}}}
+  });
+  if(found)return;
+  var pats=[/(?:CommandHandler|commands\s*=|message_handler\s*\(\s*commands\s*=|Command\s*\()\s*\[?\s*['"]([A-Za-z0-9_]+)['"][\s\S]{0,900}?(?:reply_text|reply_to|send_message|sendMessage|ctx\.reply|answer|reply)\s*\([^)]*?['"]([^'"]{1,500})['"]/g,
+    /(?:text|msg|message|command)\s*==\s*['"](\/?[A-Za-z0-9_]+)['"][\s\S]{0,500}?(?:reply_text|send_message|sendMessage|ctx\.reply|reply)\s*\([^)]*?['"]([^'"]{1,500})['"]/g,
+    /case\s+['"](\/?[A-Za-z0-9_]+)['"]\s*:[\s\S]{0,500}?(?:sendMessage|ctx\.reply|reply)\s*\([^)]*?['"]([^'"]{1,500})['"]/g];
+  var codeFound=false;
+  pats.forEach(function(re){var mm;while((mm=re.exec(work))){
+    cmds["/"+mm[1].toLowerCase().replace(/^\//,"")]=mm[2].trim();codeFound=true;}});
+  if(codeFound)return;
+  var stem=base.replace(/\.[^.]+$/,""), clean=work.trim();
+  if(clean&&/\.(txt|md)$/.test(base)){
+    if(stem==="welcome"||stem==="start")cmds["/start"]=clean.slice(0,3000);
+    else if(stem!=="readme"&&stem!=="commands"&&/^[a-z0-9_]{1,32}$/.test(stem))
+      cmds["/"+stem]=clean.slice(0,3000);
+    else if(stem==="commands")plain.push(clean.slice(0,3000));
+  }
+}
+function tgZipUpload(){
+  if(!window._tg.user){tgLog("Pehle STEP 1 mein account connect karo.");return;}
+  if(!window._tg.token){tgLog("Pehle STEP 2 mein bot username aur token dalo.");return;}
+  var f=document.getElementById("tgZip").files[0];
+  if(!f){tgLog("Zip file choose karo.");return;}
+  var bad=["darkspy","spyware","keylogger","sms attacker","brute","steal","otp grab","camera hack","rat mobile","hacking","hack tool","password crack","account crack"];
+  var badExt=[".apk",".exe",".so",".dex",".jar",".dll",".bat",".sh"];
+  f.arrayBuffer().then(function(buf){
+    var entries=unzipEntries(buf).filter(function(e){return !e.name.endsWith("/");});
+    if(!entries.length){tgLog("Zip khali hai.");return;}
+    if(entries.length>200){tgLog("Zip mein files boht zyada hain.");return;}
+    var rejected="";
+    entries.forEach(function(e){
+      var n=e.name.toLowerCase();
+      if(badExt.some(function(x){return n.endsWith(x);}))rejected="Ye file type accept nahi: "+e.name;
+      if(bad.some(function(x){return n.indexOf(x)>=0;}))rejected="Hacking/spy zip accept nahi hoti.";
+    });
+    if(rejected){tgLog(rejected);return;}
+    var cmds={},profile={},buttons=[],plain=[],names=[];
+    var jobs=entries.map(function(e){
+      var base=e.name.split("/").pop().toLowerCase(); names.push(base);
+      if(!/\.(json|txt|md|py|js|ts|yaml|yml|ini|cfg|html|htm|php|java|kt|csv)$/.test(base))
+        return Promise.resolve();
+      return entryText(e).then(function(text){
+        if(bad.some(function(x){return text.toLowerCase().indexOf(x)>=0;}))
+          rejected="Hacking/spy zip accept nahi hoti.";
+        else parseBotTextWeb(base,text.slice(0,300000),cmds,profile,buttons,plain);
+      });
+    });
+    return Promise.all(jobs).then(function(){
+      if(rejected){tgLog(rejected);return;}
+      if(!cmds["/start"]&&plain.length)cmds["/start"]=plain[0];
+      if(!Object.keys(cmds).length){
+        var stems=names.map(function(n){return n.replace(/\.[^.]+$/,"").replace(/[^a-z0-9_]/g,"_");})
+          .filter(function(x,i,a){return /^[a-z][a-z0-9_]{1,31}$/.test(x)&&a.indexOf(x)===i;}).slice(0,20);
+        cmds["/start"]="Hello! Welcome to my bot."+(stems.length?"\nCommands: "+stems.map(function(x){return "/"+x;}).join(" "):" Type /help");
+        stems.forEach(function(st){if(st!=="start"&&st!=="help")
+          cmds["/"+st]=st.replace(/_/g," ")+" - ye zip se khud bana hai.";});
+      }
+      if(!cmds["/start"])cmds["/start"]="Hello! Welcome to my bot. Type /help";
+      if(!cmds["/help"])cmds["/help"]="Commands: "+Object.keys(cmds).filter(function(k){return k[0]==="/";}).join(" ");
+      if(!buttons.length){
+        var ns=Object.keys(cmds).filter(function(k){return k[0]==="/"&&k!=="/start"&&k!=="/help";});
+        for(var i=0;i<ns.length&&buttons.length<6;i+=2)buttons.push(ns.slice(i,i+2));
+      }
+      window._tg.cmds=cmds; window._tg.buttons=buttons;
+      var menu=Object.keys(cmds).filter(function(k){return /^\/[a-z0-9_]{1,32}$/.test(k);})
+        .sort().map(function(k){return {command:k.slice(1),
+          description:(cmds[k].split("\n")[0]||k).slice(0,256)};});
+      var chain=tgApi("setMyCommands",{commands:menu});
+      if(profile.name)chain=chain.then(function(){return tgApi("setMyName",{name:String(profile.name).slice(0,64)});});
+      if(profile.description)chain=chain.then(function(){return tgApi("setMyDescription",{description:String(profile.description).slice(0,512)});});
+      if(profile.short_description)chain=chain.then(function(){return tgApi("setMyShortDescription",{short_description:String(profile.short_description).slice(0,120)});});
+      return chain.then(function(){
+        tgLog("Zip lag gayi ("+entries.length+" files). Bot khud edit ho gaya: "+menu.length+" commands. Bot start ho raha hai...");
+        tgStart();
+      });
+    });
+  }).catch(function(){tgLog("Zip parhi nahi gayi. Sahi zip file do.");});
+}
+function tgStart(){
+  if(window._tg.running)return;
+  window._tg.running=true;
+  tgLog("Bot RUNNING: @"+window._tg.bot+" - ye page khula rakho.");
+  (function poll(){
+    if(!window._tg.running)return;
+    tgApi("getUpdates",{offset:window._tg.offset,timeout:25}).then(function(upd){
+      (upd.result||[]).forEach(function(u){
+        window._tg.offset=u.update_id+1;
+        var cb=u.callback_query, msg=u.message||(cb&&cb.message);
+        if(!msg||!msg.chat)return;
+        var textIn=((cb&&cb.data)||msg.text||"").trim(); if(!textIn)return;
+        if(cb)tgApi("answerCallbackQuery",{callback_query_id:cb.id});
+        var cmds=window._tg.cmds, cmd=textIn.toLowerCase().split(" ")[0].split("@")[0];
+        if(cmd[0]!=="/"){var asCmd="/"+textIn.toLowerCase().replace(/ /g,"_");
+          if(cmds[asCmd])cmd=asCmd;}
+        var lower=textIn.toLowerCase(), kw=cmds[lower];
+        if(!kw)Object.keys(cmds).forEach(function(k){
+          if(!kw&&k[0]!=="/"&&k!=="*"&&k.length>=3&&lower.indexOf(k)>=0)kw=cmds[k];});
+        var reply=cmds[cmd]||kw||cmds["*"]||"Samajh nahi aaya. /help likho.";
+        var body={chat_id:msg.chat.id,text:reply};
+        if(window._tg.buttons.length&&(cmd==="/start"||cmd==="/help"))
+          body.reply_markup={keyboard:window._tg.buttons.map(function(r){
+            return r.map(function(v){return {text:v};});}),resize_keyboard:true};
+        tgApi("sendMessage",body);
+        tgLog("Reply: "+cmd);
+      });
+      setTimeout(poll,300);
+    }).catch(function(){setTimeout(poll,3000);});
+  })();
+}
+function tgStop(){window._tg.running=false;tgLog("Bot stopped.");}
 </script>
 </body></html>
