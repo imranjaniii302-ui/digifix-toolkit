@@ -24,6 +24,37 @@
 .grid .btn{margin:0;padding:14px 8px;font-size:15px}
 canvas{width:100%;height:auto;border-radius:14px;background:#0a0a12;margin-top:12px}
 .out{white-space:pre-wrap;background:#0a0a1c;border:2px solid #2266ff;border-radius:12px;padding:13px;margin-top:12px;line-height:1.5}
+
+/* Neeche walay Powerful Tools button: upar picture walay button jaisi
+   style - kati kinari, laal/neeli/gulabi lighting kinari par ghoomti,
+   left icon, safed+laal naam, peeli chhoti line, gol laal teer. */
+#powerful{background:linear-gradient(180deg,#0a0018,#050508 55%,#000a24)}
+#powerGrid{gap:12px}
+.pic-btn{position:relative;display:block;width:100%;height:82px;padding:3px;border:0;cursor:pointer;
+ background:linear-gradient(90deg,#ff232d,#ff2d95,#2266ff,#00dcff,#ff232d);
+ background-size:300% 100%;animation:picGlow 3.2s linear infinite;
+ clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);
+ filter:drop-shadow(0 0 7px rgba(255,35,45,.55)) drop-shadow(0 0 7px rgba(34,102,255,.45));
+ -webkit-tap-highlight-color:transparent;text-align:left}
+.pic-btn.blue{background:linear-gradient(90deg,#2266ff,#00dcff,#ff2d95,#ff232d,#2266ff);background-size:300% 100%}
+@keyframes picGlow{to{background-position:300% 0}}
+.pic-btn:active{transform:scale(.97)}
+.pic-in{display:flex;align-items:center;gap:9px;width:100%;height:100%;padding:8px 12px 8px 20px;
+ background:radial-gradient(120% 160% at 20% 0%,#1c0533 0%,#05050f 55%,#000a24 100%);
+ clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
+.pic-ic{flex:0 0 38px;width:38px;text-align:center;font-size:30px;line-height:1;
+ filter:drop-shadow(0 0 6px rgba(0,220,255,.8))}
+.pic-tx{flex:1;min-width:0}
+.pic-name{display:block;font-size:16px;font-weight:900;font-style:italic;letter-spacing:.2px;
+ color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ text-shadow:0 0 8px rgba(255,255,255,.35)}
+.pic-name b{color:#ff232d;text-shadow:0 0 9px rgba(255,35,45,.9)}
+.pic-sub{display:block;margin-top:3px;font-size:12px;font-style:italic;color:#ffd21a;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pic-arrow{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#e8121f;color:#fff;
+ font-size:22px;font-weight:900;line-height:28px;text-align:center;
+ box-shadow:0 0 10px rgba(255,35,45,.95),inset 0 0 0 2px rgba(255,255,255,.25)}
+@media(max-width:420px){.pic-name{font-size:14px}.pic-sub{font-size:11px}.pic-ic{flex-basis:32px;font-size:25px}}
 .foot{text-align:center;color:#ccc;padding:8px 14px;font-size:14px}.foot b{color:#ff232d}
 </style></head><body><main class="wrap" id="top">
 <div class="stage" id="stage">
@@ -132,19 +163,33 @@ function saveCanvas(id,name){
   a.click();
 }
 
-var POWER=[["DIGIFIX APP","editor"],["APP STORE","store"],["ZIDDI STORE","store"],
-["UNBAN WHATSAPP","unban"],["FLYER MAKER","flyer"],["LOGO MAKER","logo"],
-["DIGIFIX AI","ai"],["WHATSAPP BOT","whatsapp"],["TELEGRAM BOT","telegram"],
-["SECURITY TOOLS","security"],["APP CREATING","maker-app"],["GAME MAKER","maker-game"],
-["WEBSITE MAKER","maker-website"],["PHOTO ENHANCER","editor"],["VIDEO ENHANCER","editor"],
-["TERMUX","termux"],["VIRTUAL NUMBER","virtual"],["INVITATION MAKER","invitation"],
-["THUMBNAIL MAKER","thumbnail"],["MEME MAKER","meme"],["DP MAKER","dp"],
-["WALLPAPERS","wallpapers"],["YOUTUBE","social-youtube"],
-["WHATSAPP CHANNEL","social-whatsapp"],["FACEBOOK","social-facebook"],
-["FAVORITES","favorites"],["PAID PLAN","paid"],["SETTINGS","settings"],
-["SHARE TOOLKIT","share"],["ABOUT","about"]];
-document.getElementById("powerGrid").innerHTML=POWER.map(function(it){
-  return '<button class="btn" onclick="openTool(\''+it[1]+'\',\''+it[0]+'\')">'+it[0]+"</button>";
+var POWER=[["DIGIFIX APP","editor","\uD83D\uDE80","Photo \u2022 Video \u2022 Editor"],
+["APP STORE","store","\u25B6\uFE0F","All Apps Download"],["ZIDDI STORE","store","\uD83E\uDD16","New Apps & Games"],
+["UNBAN WHATSAPP","unban","\uD83D\uDCAC","Without Ban Forever"],["FLYER MAKER","flyer","\uD83C\uDFA8","Create Your Flyer"],
+["LOGO MAKER","logo","\u2712\uFE0F","Make Logo Easily"],["DIGIFIX AI","ai","AI","AI Assistant"],
+["WHATSAPP BOT","whatsapp","\uD83E\uDD16","Smart Bot Maker"],["TELEGRAM BOT","telegram","\u2708\uFE0F","Bot Editor"],
+["SECURITY TOOLS","security","\uD83D\uDEE1\uFE0F","Protect Your Device"],
+["APP CREATING","maker-app","\uD83D\uDCF1","Prompt se app banao"],["GAME MAKER","maker-game","\uD83C\uDFAE","Prompt se game banao"],
+["WEBSITE MAKER","maker-website","\uD83C\uDF10","Prompt se website banao"],
+["PHOTO ENHANCER","editor","\uD83D\uDCF8","Photo saaf aur clear"],["VIDEO ENHANCER","editor","\uD83C\uDFA5","Video filter aur saaf"],
+["TERMUX","termux","\u2328\uFE0F","Andar wala terminal"],["VIRTUAL NUMBER","virtual","\u260E\uFE0F","Number andar hi banao"],
+["INVITATION MAKER","invitation","\uD83D\uDC8C","Dawat card banao"],
+["THUMBNAIL MAKER","thumbnail","\uD83D\uDDBC\uFE0F","Video thumbnail banao"],["MEME MAKER","meme","\uD83D\uDE02","Meme design banao"],
+["DP MAKER","dp","\uD83D\uDC64","DP design banao"],["WALLPAPERS","wallpapers","\uD83C\uDF03","40 wallpapers"],
+["YOUTUBE","social-youtube","\u25B6\uFE0F","digifix studio channel"],
+["WHATSAPP CHANNEL","social-whatsapp","\uD83D\uDCAC","Channel follow karo"],["FACEBOOK","social-facebook","f","digifix studio follow"],
+["FAVORITES","favorites","\u2605","Pasandeeda tools"],["PAID PLAN","paid","\uD83D\uDC51","Owner approval wala plan"],
+["SETTINGS","settings","\u2699\uFE0F","Toolkit settings"],["SHARE TOOLKIT","share","\u2197\uFE0F","Doston ko bhejo"],
+["ABOUT","about","\u24D8","digifix Toolkit ke baare mein"]];
+function picName(n){var w=n.split(" ");
+  if(w.length<2)return n;
+  return w.slice(0,-1).join(" ")+" <b>"+w[w.length-1]+"</b>";}
+document.getElementById("powerGrid").innerHTML=POWER.map(function(it,i){
+  return '<button class="pic-btn'+(i%2?" blue":"")+'" onclick="openTool(\''+it[1]+'\',\''+it[0]+'\')">'
+    +'<span class="pic-in"><span class="pic-ic">'+it[2]+'</span>'
+    +'<span class="pic-tx"><span class="pic-name">'+picName(it[0])+'</span>'
+    +'<span class="pic-sub">'+it[3]+'</span></span>'
+    +'<span class="pic-arrow">\u203A</span></span></button>';
 }).join("");
 function openFeature(i){
   var f=remoteFeatures[i]; if(!f)return;
