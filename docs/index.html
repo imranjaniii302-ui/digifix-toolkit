@@ -142,7 +142,7 @@ items.forEach(([white,red,link],i)=>{
   b.onclick = async ()=>{
     if(link === "share"){
       if(navigator.share){ try{ await navigator.share({title:document.title,url:location.href}); }catch(e){} }
-      else msg("Is browser mein share nahi chalta");
+      else msg("Sharing is not supported in this browser");
     } else if(link){
       location.href = link;
     } else {
@@ -203,5 +203,12 @@ items.forEach(([white,red,link],i)=>{
   });
 })();
 </script>
+<button id="waChannel" style="display:block;width:calc(100% - 20px);max-width:580px;margin:0 auto 20px;padding:18px;border-radius:40px;border:3px solid #ff1f2d;background:#0c0618;color:#fff;font:700 20px Oswald,Arial">WHATSAPP <span style="color:#ff1f2d">CHANNEL</span></button>
+<script>document.getElementById("waChannel").onclick=function(){var u="https://whatsapp.com/channel/0029VbDdwnhKGGGOSd9rHl1D";if(window.Native)Native.open(u,"WhatsApp Channel");else window.open(u,"_blank","noopener");};</script>
+<script>(function(){var img=document.querySelector("header img"),orig=img.src;
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function apply(){var f=g("digifix_admin_design_choice")==="1"?"hue-rotate(60deg)":"";document.getElementById("menu").style.filter=f;img.style.filter=f;var p=g("digifix_custom_picture")||orig;if(img.src!==p)img.src=p;}
+apply();addEventListener("storage",apply);addEventListener("message",apply);document.getElementById("digifixToolBack").addEventListener("click",apply);})();</script>
+<script src="gate.js"></script>
 </body>
 </html>
