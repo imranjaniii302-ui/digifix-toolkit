@@ -15,7 +15,7 @@ var th=document.createElement("link");th.rel="stylesheet";th.href="theme.css";
 var g;
 function box(h){if(!th.parentNode)document.head.appendChild(th);if(!g){g=document.createElement("div");g.id="gate";document.body.appendChild(g);}g.innerHTML="<h1>DIGIFIX</h1><p>Ziddi Boy Toolkit</p>"+h;}
 function done(){if(g){g.remove();g=null;}th.remove();}
-function open(u,t){if(N)N.open(u,t);else window.open(u,"_blank","noopener");}
+function open(u,t){try{if(N){N.open(u,t);return;}}catch(e){}var w=null;try{w=window.open(u,"_blank","noopener");}catch(e){}if(!w)window.location.href=u;}
 function follow(){
   if(get("follow_done")){done();return;}
   box("<p>Follow / subscribe, then open the toolkit</p>"+L.map(function(x,i){return "<button data-i='"+i+"'>"+x[0]+"</button>"}).join("")+"<button id='cont' style='display:none'>Continue</button>");
@@ -29,11 +29,13 @@ var busy=false;
 function verify(k){if(!k||busy)return;busy=true;msg("Checking key...");N.verify(k);}
 function msg(t){var m=g&&g.querySelector("#km");if(m)m.textContent=t;}
 function keyScreen(note){
-  box("<input id='key' placeholder='Enter your key' autocomplete='off'><button id='un'>Unlock App</button><button id='free'>Get Free Key - Watch Ads</button><button id='paid'>Paid Plan</button><p id='km'></p>");
   var url="https://digifixstudio.pythonanywhere.com/";
-  g.querySelector("#un").onclick=function(){var k=g.querySelector("#key").value.trim();if(k)verify(k);else open(url+"get-key","Get Key");};
-  g.querySelector("#free").onclick=function(){open(url+"get-key","Get Key");};
-  g.querySelector("#paid").onclick=function(){open(url+"paid","Paid Plan");};
+  box("<input id='key' placeholder='Enter your key' autocomplete='off'><button type='button' id='un'>Unlock App</button><button type='button' id='free'>Get Free Key - Watch Ads</button><button type='button' id='paid'>Paid Plan</button><p id='km'></p><p><a id='direct' href='"+url+"get-key' style='color:#ff2d95;font:700 16px Arial'>Get Key page na khule to yahan tap karo</a></p>");
+  function go(u,t){msg("Opening "+t+" page...");open(u,t);}
+  g.querySelector("#un").onclick=function(){var k=g.querySelector("#key").value.trim();if(k)verify(k);else go(url+"get-key","Get Key");};
+  g.querySelector("#free").onclick=function(){go(url+"get-key","Get Key");};
+  g.querySelector("#paid").onclick=function(){go(url+"paid","Paid Plan");};
+  g.querySelector("#direct").onclick=function(e){if(N){e.preventDefault();go(url+"get-key","Get Key");}};
   if(note)msg(note);
 }
 window.onVerify=function(ok,key,text){busy=false;
