@@ -16,67 +16,39 @@ var g;
 function box(h){if(!th.parentNode)document.head.appendChild(th);if(!g){g=document.createElement("div");g.id="gate";document.body.appendChild(g);}g.innerHTML="<h1>DIGIFIX</h1><p>Ziddi Boy Toolkit</p>"+h;}
 function done(){if(g){g.remove();g=null;}th.remove();}
 function open(u,t){try{if(N){N.open(u,t);return;}}catch(e){}var w=null;try{w=window.open(u,"_blank","noopener");}catch(e){}if(!w)window.location.href=u;}
-/* Password option (neeche): value code/chat mein nahi hai. Pehli dafa user
-   khud app/website mein password set karta hai, phir wahi dal kar khulta hai.
-   Input hamesha type=password hai, password show nahi hota, sirf salt+hash
-   isi device/browser mein save hota hai, asal password save nahi hota. */
+/* Password option (neeche): fixed password jo sirf owner deta hai.
+   Plain password code mein nahi, sirf hash hai. Input type=password,
+   likha hua nazar nahi aata. Koi apna password set nahi kar sakta. */
+var PW_SALT="digifix-gate-v1", PW_HASH="f8780855eeb389208";
 function pwHash(salt,pw,cb){
-  function fallback(){
-    var s=salt+":"+pw,h1=0xdeadbeef,h2=0x41c6ce57,i,ch;
-    for(var r=0;r<1000;r++)for(i=0;i<s.length;i++){ch=s.charCodeAt(i);
-      h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
-    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
-    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
-    cb("f"+(h2>>>0).toString(16)+(h1>>>0).toString(16));
-  }
-  try{
-    if(window.crypto&&crypto.subtle&&crypto.subtle.digest&&window.TextEncoder){
-      crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw)).then(function(buf){
-        var a=new Uint8Array(buf),out="";for(var i=0;i<a.length;i++)out+=("0"+a[i].toString(16)).slice(-2);
-        cb("s"+out);
-      }).catch(fallback);
-    }else fallback();
-  }catch(e){fallback();}
+  var str=salt+":"+pw,h1=0xdeadbeef,h2=0x41c6ce57,i,ch;
+  for(var r=0;r<1000;r++)for(i=0;i<str.length;i++){ch=str.charCodeAt(i);
+    h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  cb("f"+(h2>>>0).toString(16)+(h1>>>0).toString(16));
 }
 function pwBlock(){
-  var isSet=!!(get("pw_salt")&&get("pw_hash"));
   return "<hr style='border:1px solid #ff2d95;max-width:440px;margin:26px auto'>"+
     "<p style='font:700 20px Arial;color:#fff;margin:0'>Open with Password</p>"+
-    (isSet
-      ? "<input id='pw' type='password' placeholder='Enter password' autocomplete='current-password'>"+
-        "<button type='button' id='pwbtn'>Unlock with Password</button>"
-      : "<input id='pw' type='password' placeholder='Set your password' autocomplete='new-password'>"+
-        "<input id='pw2' type='password' placeholder='Confirm password' autocomplete='new-password'>"+
-        "<button type='button' id='pwbtn'>Set Password</button>")+
-    "<p id='pwm' style='font:400 15px Arial'>Password stays hidden. "+
-    (isSet?"":"First time, set it here. It is saved only on this device.")+"</p>";
+    "<input id='pw' type='password' placeholder='Enter password' autocomplete='current-password'>"+
+    "<button type='button' id='pwbtn'>Unlock with Password</button>"+
+    "<p id='pwm' style='font:400 15px Arial'>Password stays hidden.</p>";
 }
 function pwBind(onSuccess){
   var btn=g.querySelector("#pwbtn");if(!btn)return;
   function pmsg(t){var m=g.querySelector("#pwm");if(m)m.textContent=t;}
   function go(){
     var pw=g.querySelector("#pw").value;
-    if(!pw||pw.length<4){pmsg("Password must be at least 4 characters.");return;}
-    var salt=get("pw_salt"),hash=get("pw_hash");
-    if(salt&&hash){
-      pwHash(salt,pw,function(h){
-        g.querySelector("#pw").value="";
-        if(h===hash){pmsg("Opening...");onSuccess();}
-        else pmsg("Wrong password. Try again, or use Get Key above.");
-      });
-    }else{
-      if(pw!==g.querySelector("#pw2").value){pmsg("Both passwords do not match.");return;}
-      salt=(Date.now().toString(16)+Math.random().toString(16).slice(2));
-      pwHash(salt,pw,function(h){
-        set("pw_salt",salt);set("pw_hash",h);
-        g.querySelector("#pw").value="";g.querySelector("#pw2").value="";
-        pmsg("Password set. Opening...");onSuccess();
-      });
-    }
+    if(!pw){pmsg("Enter the password.");return;}
+    pwHash(PW_SALT,pw,function(h){
+      g.querySelector("#pw").value="";
+      if(h===PW_HASH){pmsg("Opening...");onSuccess();}
+      else pmsg("Wrong password. Try again, or use Get Key above.");
+    });
   }
   btn.onclick=go;
-  g.querySelectorAll("#pw,#pw2").forEach(function(inp){
-    inp.onkeydown=function(e){if(e.key==="Enter")go();};});
+  g.querySelector("#pw").onkeydown=function(e){if(e.key==="Enter")go();};
 }
 function follow(){
   if(get("follow_done")){done();return;}
